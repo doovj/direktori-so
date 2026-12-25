@@ -37,7 +37,7 @@ const tahun = [...new Set(daftar.map((p) => p.data.tahun))];
         <h1>{kategori.nama}</h1>
         <p>{kategori.deskripsi}</p>
       </div>
-      {tahun.length > 1 && <ProjectFilter tahun={tahun} />}
+      {daftar.length > 0 && <ProjectFilter tahun={tahun} />}
     </div>
     {
       daftar.length > 0 ? (
@@ -48,7 +48,7 @@ const tahun = [...new Set(daftar.map((p) => p.data.tahun))];
             ))}
           </ul>
           <p class="kosong" data-filter-kosong hidden>
-            Tidak ada project yang cocok dengan filter ini.
+            Tidak ada project yang cocok dengan pencarian ini.
           </p>
         </Fragment>
       ) : (

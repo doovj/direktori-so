@@ -7,21 +7,43 @@ const { tahun } = Astro.props;
 
 {/* Disembunyikan sampai skrip siap, supaya tidak tampil bila JavaScript mati. */}
 <div class="filter" role="group" aria-label="Saring project" data-filter hidden>
-  <label>
-    Tahun
-    <select name="tahun">
-      <option value="">Semua</option>
-      {tahun.map((t) => <option value={t}>{t}</option>)}
-    </select>
-  </label>
-  <label>
-    Semester
-    <select name="semester">
-      <option value="">Semua</option>
-      <option value="ganjil">Ganjil</option>
-      <option value="genap">Genap</option>
-    </select>
-  </label>
+  <div class="cari">
+    <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="6.5"></circle>
+      <path d="M16 16l4.5 4.5"></path>
+    </svg>
+    <input
+      type="search"
+      name="cari"
+      placeholder="Cari project atau mahasiswa"
+      aria-label="Cari project, nama pengembang, atau NPM"
+      autocomplete="off"
+      spellcheck="false"
+      enterkeyhint="search"
+      data-cari
+    />
+  </div>
+  {
+    tahun.length > 1 && (
+      <Fragment>
+        <label>
+          Tahun
+          <select name="tahun">
+            <option value="">Semua</option>
+            {tahun.map((t) => <option value={t}>{t}</option>)}
+          </select>
+        </label>
+        <label>
+          Semester
+          <select name="semester">
+            <option value="">Semua</option>
+            <option value="ganjil">Ganjil</option>
+            <option value="genap">Genap</option>
+          </select>
+        </label>
+      </Fragment>
+    )
+  }
 </div>
 
 <style>
@@ -29,6 +51,43 @@ const { tahun } = Astro.props;
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem 1.25rem;
+  }
+  .cari {
+    position: relative;
+    width: 16rem;
+  }
+  .cari svg {
+    position: absolute;
+    left: 0.75rem;
+    top: 50%;
+    translate: 0 -50%;
+    color: var(--teks-redup);
+    pointer-events: none;
+  }
+  input {
+    width: 100%;
+    min-height: 2.5rem;
+    padding: 0 0.6rem 0 2.3rem;
+    border: 1px solid var(--garis);
+    border-radius: 9px;
+    background: var(--permukaan-2);
+    color: inherit;
+    font: inherit;
+    font-size: 0.9rem;
+  }
+  input::placeholder {
+    color: var(--teks-redup);
+    opacity: 1;
+  }
+  @media (max-width: 767px) {
+    .filter,
+    .cari {
+      width: 100%;
+    }
+    /* Di bawah 16px, Safari iOS memperbesar halaman saat kolom disentuh. */
+    input {
+      font-size: 1rem;
+    }
   }
   label {
     display: flex;

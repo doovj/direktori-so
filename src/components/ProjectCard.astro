@@ -7,10 +7,15 @@ interface Props {
   project: Project;
 }
 const { project } = Astro.props;
-const { title, ringkasan, tahun, semester, kelas } = project.data;
+const { title, ringkasan, tahun, semester, kelas, anggota } = project.data;
+// Isi halaman ikut dicari, tanpa alamat tautannya.
+const isi = project.body?.replace(/\]\([^)]*\)/g, "]").replace(/\s+/g, " ");
+const teksCari = [title, ringkasan, kelas && `Kelas ${kelas}`, ...anggota.flatMap(({ nama, npm }) => [nama, npm]), isi]
+  .filter(Boolean)
+  .join(" ");
 ---
 
-<li class="kartu" data-kartu data-tahun={tahun} data-semester={semester}>
+<li class="kartu" data-kartu data-tahun={tahun} data-semester={semester} data-teks-cari={teksCari}>
   <Thumbnail project={project} sizes="(max-width: 767px) 92vw, 280px" />
   <div class="teks">
     <h2><a href={url(`project/${project.id}`)}>{title}</a></h2>
