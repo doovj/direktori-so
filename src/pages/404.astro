@@ -1,0 +1,44 @@
+---
+import Window from "~/components/Window.astro";
+import Desktop from "~/layouts/Desktop.astro";
+import { url } from "~/utils/url";
+---
+
+<Desktop
+  judul="Halaman tidak ditemukan"
+  deskripsi="Alamat yang dibuka tidak ada di galeri ini."
+  halaman="404"
+>
+  <Window
+    judul="Halaman tidak ditemukan"
+    jejak={[{ label: "Galat 404" }]}
+    tutupKe={url()}
+    labelTutup="Tutup jendela, kembali ke desktop"
+    ukuran="kecil"
+  >
+    <h1>Halaman tidak ditemukan</h1>
+    <p>Alamat ini tidak ada. Mungkin project sudah dipindahkan, atau ada salah ketik pada tautannya.</p>
+    <a href={url()}>Kembali ke desktop</a>
+  </Window>
+</Desktop>
+
+<style>
+  h1 {
+    font-size: 1.4rem;
+  }
+  p {
+    margin: 0.75rem 0 1.25rem;
+    color: var(--teks-redup);
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.6rem;
+    padding: 0 1.1rem;
+    border-radius: 9px;
+    background: var(--aksen);
+    color: var(--aksen-teks);
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>

@@ -1,0 +1,82 @@
+---
+import { SITUS } from "~/data/situs";
+
+interface Props {
+  pesan?: readonly string[];
+}
+const { pesan = ["Memuat kernel", "Memasang sistem berkas", "Menyiapkan desktop"] } = Astro.props;
+---
+
+{/* Tampil hanya bila <html> memiliki kelas "boot"; seluruh waktunya diatur CSS. */}
+<div class="boot-screen" data-boot aria-hidden="true">
+  <div class="isi">
+    <p class="nama">{SITUS.nama}</p>
+    <div class="batang"><span></span></div>
+    <ul>
+      {pesan.map((p, i) => <li style={`animation-delay:${i * 0.3}s`}>{p}</li>)}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .boot-screen {
+    display: none;
+  }
+  :global(html.boot) .boot-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    background: #07131a;
+    color: #e9f1f3;
+    animation: boot-selesai 0.25s 1.15s ease-in forwards;
+  }
+  .isi {
+    width: min(20rem, 80vw);
+  }
+  .nama {
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .batang {
+    height: 4px;
+    margin: 1rem 0;
+    border-radius: 2px;
+    background: #20343f;
+    overflow: hidden;
+  }
+  .batang span {
+    display: block;
+    height: 100%;
+    background: #f5b95c;
+    transform-origin: 0 50%;
+    animation: boot-isi 1.1s ease-in-out both;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.82rem;
+    color: #a9bcc4;
+  }
+  li {
+    animation: boot-baris 0.15s both;
+  }
+  @keyframes boot-isi {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  @keyframes boot-baris {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes boot-selesai {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+</style>

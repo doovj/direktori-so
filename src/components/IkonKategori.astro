@@ -1,0 +1,26 @@
+---
+import type { SlugKategori } from "~/data/kategori";
+
+interface Props {
+  slug: SlugKategori;
+}
+
+// Record memaksa setiap kategori punya gambar; kategori baru tanpa ikon menjadi error tipe.
+const GAMBAR: Record<SlugKategori, string> = {
+  "manajemen-proses": "M3 6h8M7 12h9M12 18h9M3 3v18",
+  "manajemen-memori": "M7 7h10v10H7zM10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4",
+  "manajemen-berkas": "M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6",
+  "manajemen-io": "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 10a2 2 0 1 0 0 4a2 2 0 0 0 0-4zM18 6l-4.5 4.5",
+  distro: "M3 5h18v14H3zM7 10l3 2.5L7 15M12.5 15H17",
+};
+const { slug } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"><path d={GAMBAR[slug]}></path></svg>

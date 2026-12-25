@@ -1,0 +1,29 @@
+---
+import Window from "~/components/Window.astro";
+import { url } from "~/utils/url";
+import Desktop from "./Desktop.astro";
+
+/** Layout untuk halaman MDX di src/pages/. */
+interface Props {
+  frontmatter: { judul: string; deskripsi: string };
+}
+const { judul, deskripsi } = Astro.props.frontmatter;
+---
+
+<Desktop judul={judul} deskripsi={deskripsi} halaman="tentang">
+  <Window
+    judul={judul}
+    jejak={[{ label: judul }]}
+    tutupKe={url()}
+    labelTutup="Tutup jendela, kembali ke desktop"
+  >
+    <article class="prosa"><slot /></article>
+  </Window>
+</Desktop>
+
+<style>
+  article :global(h1) {
+    font-size: 1.6rem;
+    letter-spacing: -0.015em;
+  }
+</style>

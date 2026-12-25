@@ -1,0 +1,52 @@
+---
+title: "[Contoh] Simulator Penjadwalan Round Robin"
+kategori: manajemen-proses
+ringkasan: Entry contoh. Simulator web yang menggambar Gantt chart dan menghitung waktu tunggu untuk algoritma Round Robin.
+tahun: 2026
+semester: ganjil
+kelas: A
+anggota:
+  - Mahasiswa Contoh Satu
+  - Mahasiswa Contoh Dua
+  - Mahasiswa Contoh Tiga
+repo: https://example.com/contoh/simulator-round-robin
+demo: https://example.com/demo/simulator-round-robin
+thumbnail: ./_gambar/contoh-round-robin.png
+stack:
+  - TypeScript
+  - HTML Canvas
+---
+
+> Ini **entry contoh** untuk menguji tampilan. Hapus berkas ini setelah project asli tersedia.
+
+## Latar belakang
+
+Round Robin memberi setiap proses jatah waktu CPU yang sama, disebut _time quantum_. Simulator ini memperlihatkan pengaruh besar quantum terhadap waktu tunggu dan jumlah _context switch_.
+
+## Fitur
+
+- Menambah proses beserta _arrival time_ dan _burst time_
+- Mengubah besar quantum lalu melihat Gantt chart yang baru
+- Menghitung rata-rata waktu tunggu dan _turnaround time_
+
+## Contoh hasil
+
+Dengan quantum 3 dan semua proses tiba pada waktu 0:
+
+| Proses | Burst time | Selesai | Waktu tunggu |
+| ------ | ---------: | ------: | -----------: |
+| P1     |          5 |      11 |            6 |
+| P2     |          3 |       6 |            3 |
+| P3     |          4 |      12 |            8 |
+
+## Inti algoritma
+
+```ts
+while (antrean.length > 0) {
+  const proses = antrean.shift()!;
+  const jatah = Math.min(quantum, proses.sisa);
+  waktu += jatah;
+  proses.sisa -= jatah;
+  if (proses.sisa > 0) antrean.push(proses);
+}
+```

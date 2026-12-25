@@ -1,0 +1,55 @@
+---
+import { Image } from "astro:assets";
+import { cariKategori } from "~/data/kategori";
+import type { Project } from "~/utils/projects";
+import IkonKategori from "./IkonKategori.astro";
+
+interface Props {
+  project: Project;
+  /** Nilai atribut sizes untuk gambar responsif. */
+  sizes: string;
+}
+const { project, sizes } = Astro.props;
+const { thumbnail, kategori } = project.data;
+const { warna } = cariKategori(kategori);
+---
+
+{
+  thumbnail ? (
+    <Image
+      class="thumbnail"
+      src={thumbnail}
+      alt=""
+      widths={[320, 640, 960].filter((w) => w <= thumbnail.width)}
+      sizes={sizes}
+      loading="lazy"
+    />
+  ) : (
+    <div class="thumbnail cadangan" style={`--warna:${warna}`} aria-hidden="true">
+      <IkonKategori slug={kategori} />
+    </div>
+  )
+}
+
+<style>
+  .thumbnail {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .cadangan {
+    display: grid;
+    place-items: center;
+    color: var(--warna);
+    background:
+      radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--warna) 30%, transparent) 1px, transparent 1.5px) 0 0 /
+        18px 18px,
+      color-mix(in oklab, var(--warna) 16%, #0e1d26);
+  }
+  .cadangan :global(svg) {
+    width: 28%;
+    max-width: 5rem;
+  }
+</style>

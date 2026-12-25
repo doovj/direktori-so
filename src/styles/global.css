@@ -1,0 +1,243 @@
+@import "@fontsource-variable/plus-jakarta-sans";
+
+:root {
+  color-scheme: dark;
+  --taskbar: 3.25rem;
+  --radius: 14px;
+
+  --teks: #e9f1f3;
+  --teks-redup: #a9bcc4;
+  --aksen: #f5b95c;
+  --aksen-teks: #1d1405;
+  --permukaan: #11212a;
+  --permukaan-2: #182c37;
+  --garis: #2b434f;
+  --bilah: rgb(9 20 27 / 0.92);
+  --label: rgb(8 20 28 / 0.72);
+  --bayangan: 0 24px 60px rgb(0 0 0 / 0.5);
+
+  --langit-atas: #081521;
+  --langit-tengah: #14384a;
+  --langit-bawah: #2f6a70;
+  --benda-langit: #f6e7c1;
+  --pendar: rgb(246 231 193 / 0.22);
+  --bintang: 1;
+  --gunung-belakang: #2b5f69;
+  --gunung: #1a4350;
+  --bukit-1: #123340;
+  --bukit-2: #0d2732;
+  --bukit-3: #081a23;
+  --pematang: #2a5a60;
+  --jendela-rumah: #f5b95c;
+  --partikel: #ffd98a;
+}
+
+:root[data-tema="terang"] {
+  color-scheme: light;
+  --teks: #12242c;
+  --teks-redup: #46606b;
+  --aksen: #8f4a00;
+  --aksen-teks: #ffffff;
+  --permukaan: #f8fbfb;
+  --permukaan-2: #e8f0f1;
+  --garis: #c3d3d6;
+  --bilah: rgb(248 251 251 / 0.94);
+  --label: rgb(248 251 251 / 0.82);
+  --bayangan: 0 24px 60px rgb(18 50 60 / 0.3);
+
+  --langit-atas: #8fcbdc;
+  --langit-tengah: #c4e4e4;
+  --langit-bawah: #fbe3bd;
+  --benda-langit: #fff6d8;
+  --pendar: rgb(255 246 216 / 0.6);
+  --bintang: 0;
+  --gunung-belakang: #a5cccb;
+  --gunung: #74aeb0;
+  --bukit-1: #5c9c84;
+  --bukit-2: #3f8268;
+  --bukit-3: #28644f;
+  --pematang: #a5cfa0;
+  --jendela-rumah: #ffe9b8;
+  --partikel: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  line-height: 1.6;
+  color: var(--teks);
+  background: var(--langit-tengah);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--aksen);
+  outline-offset: 2px;
+}
+
+.khusus-pembaca {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- Isi MDX ---------- */
+
+.prosa {
+  overflow-wrap: break-word;
+}
+.prosa > * + * {
+  margin-top: 1rem;
+}
+.prosa h2 {
+  font-size: 1.3rem;
+  margin-top: 2rem;
+}
+.prosa h3 {
+  font-size: 1.08rem;
+  margin-top: 1.5rem;
+}
+.prosa > :first-child {
+  margin-top: 0;
+}
+.prosa p,
+.prosa li {
+  max-width: 68ch;
+}
+.prosa ul,
+.prosa ol {
+  padding-left: 1.4rem;
+  margin-bottom: 0;
+}
+.prosa li + li {
+  margin-top: 0.3rem;
+}
+.prosa a {
+  color: var(--aksen);
+  text-underline-offset: 3px;
+}
+.prosa img {
+  height: auto;
+  border-radius: 10px;
+}
+.prosa blockquote {
+  margin-inline: 0;
+  padding: 0.75rem 1rem;
+  background: var(--permukaan-2);
+  border-radius: 10px;
+}
+.prosa code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+.prosa :not(pre) > code {
+  background: var(--permukaan-2);
+  padding: 0.12em 0.38em;
+  border-radius: 5px;
+}
+.prosa pre {
+  padding: 1rem;
+  border-radius: 10px;
+  overflow-x: auto;
+  line-height: 1.55;
+}
+.prosa table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.prosa th,
+.prosa td {
+  padding: 0.45rem 0.9rem;
+  border-bottom: 1px solid var(--garis);
+}
+
+/* ---------- View Transitions ---------- */
+
+::view-transition-group(wallpaper),
+::view-transition-group(ikon),
+::view-transition-group(taskbar),
+::view-transition-new(wallpaper),
+::view-transition-new(ikon),
+::view-transition-new(taskbar) {
+  animation: none;
+}
+::view-transition-old(wallpaper),
+::view-transition-old(ikon),
+::view-transition-old(taskbar) {
+  display: none;
+}
+::view-transition-new(jendela):only-child {
+  animation: jendela-buka 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+::view-transition-old(jendela):only-child {
+  animation: jendela-buka 0.16s ease-in reverse both;
+}
+@keyframes jendela-buka {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

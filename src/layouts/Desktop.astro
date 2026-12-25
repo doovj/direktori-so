@@ -1,0 +1,191 @@
+---
+import "~/styles/global.css";
+import { ClientRouter } from "astro:transitions";
+import BootScreen from "~/components/BootScreen.astro";
+import FolderIcon from "~/components/FolderIcon.astro";
+import Taskbar from "~/components/Taskbar.astro";
+import Wallpaper from "~/components/Wallpaper.astro";
+import { KATEGORI, type SlugKategori } from "~/data/kategori";
+import { SITUS } from "~/data/situs";
+import { aset } from "~/utils/url";
+
+interface Props {
+  judul: string;
+  deskripsi: string;
+  halaman: "beranda" | "tentang" | "kategori" | "project" | "404";
+  /** Folder yang ditandai terbuka di desktop. */
+  folder?: SlugKategori;
+  /** Alamat gambar Open Graph tanpa domain; bawaannya gambar umum situs. */
+  gambarOg?: string;
+}
+const { judul, deskripsi, halaman, folder, gambarOg = aset("og.jpg") } = Astro.props;
+
+const judulLengkap = halaman === "beranda" ? `${SITUS.nama} | ${SITUS.pemilik}` : `${judul} | ${SITUS.nama}`;
+const kanonik = new URL(Astro.url.pathname, Astro.site);
+const penandaFolder = halaman === "kategori" ? "page" : "true";
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{judulLengkap}</title>
+    <meta name="description" content={deskripsi} />
+    {halaman === "404" ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={kanonik} />}
+    <link rel="icon" type="image/svg+xml" href={aset("favicon.svg")} />
+    <meta name="theme-color" content="#09141b" />
+
+    <meta property="og:type" content={halaman === "project" ? "article" : "website"} />
+    <meta property="og:site_name" content={`${SITUS.nama} — ${SITUS.pemilik}`} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content={judul} />
+    <meta property="og:description" content={deskripsi} />
+    <meta property="og:url" content={kanonik} />
+    <meta property="og:image" content={new URL(gambarOg, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {
+      /*
+        Satu-satunya skrip non-TypeScript: harus berjalan sebelum halaman digambar
+        agar tema dan boot screen tidak berkedip, dan Astro tidak mengompilasi is:inline.
+      */
+    }
+    <script is:inline>
+      (() => {
+        const akar = document.documentElement;
+        try {
+          if (localStorage.getItem("tema") === "terang") akar.dataset.tema = "terang";
+        } catch {}
+        try {
+          if (!sessionStorage.getItem("sudah-boot")) {
+            sessionStorage.setItem("sudah-boot", "1");
+            if (!matchMedia("(prefers-reduced-motion: reduce)").matches) akar.classList.add("boot");
+          }
+        } catch {}
+      })();
+    </script>
+    <noscript><style is:inline>[data-tombol-tema] { display: none !important; }</style></noscript>
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="lewati" href="#konten">Lewati ke konten</a>
+    <Wallpaper />
+    <div class:list={["layar", halaman === "beranda" ? "beranda" : "berjendela"]}>
+      <nav class="ikon" aria-label="Kategori project">
+        <ul>
+          {
+            KATEGORI.map((k) => (
+              <li>
+                <FolderIcon kategori={k} terbuka={k.slug === folder ? penandaFolder : undefined} />
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <main>
+        <slot />
+      </main>
+    </div>
+    <Taskbar aktif={halaman === "beranda" || halaman === "tentang" ? halaman : undefined} />
+    <BootScreen />
+    <script>
+      import "~/scripts/main";
+    </script>
+  </body>
+</html>
+
+<style>
+  .lewati {
+    position: fixed;
+    top: 0.5rem;
+    left: 0.5rem;
+    z-index: 50;
+    padding: 0.5rem 1rem;
+    border-radius: 9px;
+    background: var(--aksen);
+    color: var(--aksen-teks);
+    font-weight: 700;
+    transform: translateY(-200%);
+  }
+  .lewati:focus {
+    transform: none;
+  }
+  .layar {
+    position: relative;
+    z-index: 1;
+  }
+  .ikon {
+    view-transition-name: ikon;
+  }
+  .ikon ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  @media (min-width: 768px) {
+    :global(body) {
+      height: 100dvh;
+      overflow: hidden;
+    }
+    .layar {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-rows: minmax(0, 1fr);
+      gap: 1rem;
+      height: calc(100dvh - var(--taskbar));
+      padding: 1rem;
+    }
+    .ikon ul {
+      grid-template-columns: repeat(var(--kolom-ikon, 1), 7.5rem);
+      grid-auto-rows: 7.4rem;
+    }
+    main {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr);
+      align-items: center;
+      justify-items: center;
+      min-width: 0;
+    }
+  }
+
+  /* Layar pendek: ikon dibagi ke beberapa kolom agar tetap muat tanpa digulir. */
+  @media (min-width: 768px) and (max-height: 45rem) {
+    .ikon {
+      --kolom-ikon: 2;
+    }
+  }
+  @media (min-width: 768px) and (max-height: 29.5rem) {
+    .ikon {
+      --kolom-ikon: 3;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .layar {
+      display: flex;
+      flex-direction: column-reverse;
+      min-height: 100dvh;
+      padding-bottom: var(--taskbar);
+    }
+    .beranda {
+      justify-content: flex-end;
+      gap: 1.75rem;
+      padding-inline: 1rem;
+    }
+    .beranda .ikon ul {
+      grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+      padding-bottom: 1.5rem;
+    }
+    .berjendela .ikon {
+      display: none;
+    }
+    .berjendela main {
+      flex: 1;
+      display: grid;
+    }
+  }
+</style>

@@ -1,0 +1,92 @@
+---
+import type { GetStaticPaths } from "astro";
+import ProjectCard from "~/components/ProjectCard.astro";
+import ProjectFilter from "~/components/ProjectFilter.astro";
+import Window from "~/components/Window.astro";
+import { KATEGORI, type Kategori } from "~/data/kategori";
+import Desktop from "~/layouts/Desktop.astro";
+import { ambilProject } from "~/utils/projects";
+import { url } from "~/utils/url";
+
+export const getStaticPaths = (() =>
+  KATEGORI.map((kategori) => ({ params: { slug: kategori.slug }, props: { kategori } }))) satisfies GetStaticPaths;
+
+interface Props {
+  kategori: Kategori;
+}
+const { kategori } = Astro.props;
+const daftar = await ambilProject(kategori.slug);
+const tahun = [...new Set(daftar.map((p) => p.data.tahun))];
+---
+
+<Desktop
+  judul={kategori.nama}
+  deskripsi={`Project tugas besar Sistem Operasi kategori ${kategori.nama}: ${kategori.deskripsi}`}
+  halaman="kategori"
+  folder={kategori.slug}
+>
+  <Window
+    judul={kategori.nama}
+    jejak={[{ label: kategori.nama }]}
+    tutupKe={url()}
+    labelTutup="Tutup jendela, kembali ke desktop"
+    folder={kategori.slug}
+  >
+    <div class="kepala">
+      <div>
+        <h1>{kategori.nama}</h1>
+        <p>{kategori.deskripsi}</p>
+      </div>
+      {tahun.length > 1 && <ProjectFilter tahun={tahun} />}
+    </div>
+    {
+      daftar.length > 0 ? (
+        <Fragment>
+          <ul class="daftar">
+            {daftar.map((project) => (
+              <ProjectCard project={project} />
+            ))}
+          </ul>
+          <p class="kosong" data-filter-kosong hidden>
+            Tidak ada project yang cocok dengan filter ini.
+          </p>
+        </Fragment>
+      ) : (
+        <p class="kosong">Folder ini masih kosong. Project akan muncul di sini setelah ditambahkan.</p>
+      )
+    }
+    <span slot="status" role="status" data-status-filter>{`${daftar.length} project`}</span>
+  </Window>
+</Desktop>
+
+<style>
+  .kepala {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+  h1 {
+    font-size: 1.6rem;
+    letter-spacing: -0.015em;
+  }
+  .kepala p {
+    margin-top: 0.35rem;
+    color: var(--teks-redup);
+  }
+  .daftar {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(15.5rem, 100%), 1fr));
+    gap: 1rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .kosong {
+    padding: 3rem 1rem;
+    text-align: center;
+    color: var(--teks-redup);
+  }
+</style>

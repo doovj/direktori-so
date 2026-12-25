@@ -1,0 +1,92 @@
+---
+import type { Kategori } from "~/data/kategori";
+import { url } from "~/utils/url";
+import IkonKategori from "./IkonKategori.astro";
+
+interface Props {
+  kategori: Kategori;
+  /** "page" bila daftarnya sedang terbuka, "true" bila project di dalamnya yang terbuka. */
+  terbuka?: "page" | "true" | undefined;
+}
+const { kategori, terbuka } = Astro.props;
+---
+
+<a
+  class="folder"
+  href={url(`kategori/${kategori.slug}`)}
+  aria-current={terbuka}
+  data-folder-tujuan={kategori.slug}
+  style={`--warna:${kategori.warna}`}
+>
+  <span class="gambar">
+    <svg viewBox="0 0 72 58" aria-hidden="true">
+      <path class="belakang" d="M4 10a6 6 0 0 1 6-6h16l7 7h29a6 6 0 0 1 6 6v31a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z"></path>
+      <path class="depan" d="M4 23a5 5 0 0 1 5-5h54a5 5 0 0 1 5 5v25a6 6 0 0 1-6 6H10a6 6 0 0 1-6-6z"></path>
+    </svg>
+    <span class="lambang"><IkonKategori slug={kategori.slug} /></span>
+  </span>
+  <span class="label">{kategori.nama}</span>
+</a>
+
+<style>
+  .folder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.55rem 0.3rem;
+    border-radius: 12px;
+    text-decoration: none;
+    text-align: center;
+    border: 1px solid transparent;
+  }
+  .gambar {
+    position: relative;
+    width: 66px;
+    transition: transform 0.18s ease-out;
+  }
+  .belakang {
+    fill: color-mix(in oklab, var(--warna), #000 28%);
+  }
+  .depan {
+    fill: var(--warna);
+    transform-origin: 50% 100%;
+    transition: transform 0.18s ease-out;
+  }
+  .lambang {
+    position: absolute;
+    inset: 36% 0 0;
+    display: grid;
+    place-items: center;
+    color: color-mix(in oklab, var(--warna), #000 68%);
+  }
+  .lambang :global(svg) {
+    width: 25px;
+  }
+  .label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    line-height: 1.3;
+    padding: 0.12rem 0.5rem;
+    border-radius: 7px;
+    background: var(--label);
+  }
+  .folder:hover,
+  .folder:focus-visible,
+  .folder[aria-current] {
+    background: color-mix(in srgb, var(--permukaan) 45%, transparent);
+    border-color: color-mix(in srgb, var(--teks) 28%, transparent);
+  }
+  .folder:hover .gambar {
+    transform: translateY(-3px);
+  }
+  .folder:hover .depan,
+  .folder[aria-current] .depan {
+    transform: skewX(-7deg) scaleY(0.9);
+  }
+  .folder:hover .label,
+  .folder[aria-current] .label {
+    background: var(--aksen);
+    color: var(--aksen-teks);
+  }
+</style>

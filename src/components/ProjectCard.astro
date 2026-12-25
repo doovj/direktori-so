@@ -1,0 +1,72 @@
+---
+import { labelPeriode, type Project } from "~/utils/projects";
+import { url } from "~/utils/url";
+import Thumbnail from "./Thumbnail.astro";
+
+interface Props {
+  project: Project;
+}
+const { project } = Astro.props;
+const { title, ringkasan, tahun, semester, kelas } = project.data;
+---
+
+<li class="kartu" data-kartu data-tahun={tahun} data-semester={semester}>
+  <Thumbnail project={project} sizes="(max-width: 767px) 92vw, 280px" />
+  <div class="teks">
+    <h2><a href={url(`project/${project.id}`)}>{title}</a></h2>
+    <p>{ringkasan}</p>
+    <p class="periode">{labelPeriode(project.data)}{kelas && `, Kelas ${kelas}`}</p>
+  </div>
+</li>
+
+<style>
+  .kartu {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--garis);
+    border-radius: 12px;
+    background: var(--permukaan-2);
+    transition: border-color 0.15s;
+  }
+  .kartu:hover {
+    border-color: var(--aksen);
+  }
+  .kartu:has(a:focus-visible) {
+    outline: 3px solid var(--aksen);
+    outline-offset: 2px;
+  }
+  .teks {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    flex: 1;
+    padding: 0.9rem 1rem 1rem;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--teks-redup);
+  }
+  h2 {
+    font-size: 1rem;
+    line-height: 1.35;
+    color: var(--teks);
+  }
+  a {
+    text-decoration: none;
+    outline: none;
+  }
+  /* Seluruh kartu bisa diklik, tetapi tautannya tetap satu. */
+  a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .periode {
+    margin-top: auto;
+    padding-top: 0.3rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--teks);
+  }
+</style>

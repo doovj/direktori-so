@@ -1,0 +1,27 @@
+import { pasangBoot } from "./boot";
+import { pasangFilter } from "./filter";
+import { pasangJam } from "./jam";
+import { pasangParallax } from "./parallax";
+import { pasangTema, pertahankanTema } from "./tema";
+import { pasangJendela } from "./window";
+
+// Modul ini hanya dieksekusi sekali. Semua listener dipasang ulang di setiap
+// astro:page-load dan dilepas lewat AbortSignal sebelum halaman diganti.
+let kendali: AbortController | undefined;
+
+document.addEventListener("astro:page-load", () => {
+  kendali?.abort();
+  kendali = new AbortController();
+  const { signal } = kendali;
+  pasangBoot(signal);
+  pasangTema(signal);
+  pasangJam(signal);
+  pasangParallax(signal);
+  pasangFilter(signal);
+  pasangJendela(signal);
+});
+
+document.addEventListener("astro:before-swap", (e) => {
+  kendali?.abort();
+  pertahankanTema(e.newDocument);
+});

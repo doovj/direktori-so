@@ -1,0 +1,47 @@
+---
+interface Props {
+  tahun: readonly number[];
+}
+const { tahun } = Astro.props;
+---
+
+{/* Disembunyikan sampai skrip siap, supaya tidak tampil bila JavaScript mati. */}
+<div class="filter" role="group" aria-label="Saring project" data-filter hidden>
+  <label>
+    Tahun
+    <select name="tahun">
+      <option value="">Semua</option>
+      {tahun.map((t) => <option value={t}>{t}</option>)}
+    </select>
+  </label>
+  <label>
+    Semester
+    <select name="semester">
+      <option value="">Semua</option>
+      <option value="ganjil">Ganjil</option>
+      <option value="genap">Genap</option>
+    </select>
+  </label>
+</div>
+
+<style>
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1.25rem;
+  }
+  label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  select {
+    min-height: 2.5rem;
+    padding: 0 0.6rem;
+    border: 1px solid var(--garis);
+    border-radius: 9px;
+    background: var(--permukaan-2);
+  }
+</style>

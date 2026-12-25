@@ -1,0 +1,161 @@
+---
+import type { SlugKategori } from "~/data/kategori";
+import { url } from "~/utils/url";
+
+interface Remah {
+  label: string;
+  href?: string;
+}
+interface Props {
+  /** Nama jendela untuk pembaca layar. */
+  judul: string;
+  /** Jejak lokasi di title bar; "Desktop" ditambahkan otomatis. */
+  jejak: readonly Remah[];
+  tutupKe: string;
+  labelTutup: string;
+  folder?: SlugKategori;
+  ukuran?: "kecil" | "sedang" | "besar";
+}
+const { judul, jejak, tutupKe, labelTutup, folder, ukuran = "sedang" } = Astro.props;
+---
+
+<section class:list={["jendela", ukuran]} aria-label={judul} data-jendela data-folder={folder}>
+  <header>
+    <nav aria-label="Lokasi">
+      <ol>
+        <li><a href={url()}>Desktop</a></li>
+        {
+          jejak.map(({ label, href }) => (
+            <li>{href ? <a href={href}>{label}</a> : <span aria-current="page">{label}</span>}</li>
+          ))
+        }
+      </ol>
+    </nav>
+    <a class="tutup" href={tutupKe} aria-label={labelTutup} title={`${labelTutup} (Esc)`} data-tutup>
+      <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </a>
+  </header>
+  {/* tabindex membuat area gulir bisa dioperasikan dengan tombol panah. */}
+  <div class="isi" id="konten" tabindex="0" role="region" aria-label={`Isi ${judul}`} data-isi-jendela>
+    <slot />
+  </div>
+  {Astro.slots.has("status") && <footer><slot name="status" /></footer>}
+</section>
+
+<style>
+  .jendela {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    background: var(--permukaan);
+    view-transition-name: jendela;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.4rem 0.4rem 1.1rem;
+    background: var(--permukaan-2);
+    border-bottom: 1px solid var(--garis);
+  }
+  nav {
+    flex: 1;
+    min-width: 0;
+  }
+  ol {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 0.86rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  li + li::before {
+    content: "/";
+    margin: 0 0.5rem;
+    color: var(--teks-redup);
+  }
+  li:last-child {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  li a {
+    color: var(--teks-redup);
+    text-decoration: none;
+    padding-block: 0.35rem;
+  }
+  li a:hover {
+    color: var(--teks);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .tutup {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.25rem;
+    border-radius: 9px;
+  }
+  .tutup:hover {
+    background: #c43d2f;
+    color: #fff;
+  }
+  .isi {
+    flex: 1;
+    min-height: 0;
+    padding: 1.5rem;
+  }
+  .isi:focus-visible {
+    outline-offset: -3px;
+  }
+  footer {
+    padding: 0.45rem 1.1rem;
+    border-top: 1px solid var(--garis);
+    font-size: 0.8rem;
+    color: var(--teks-redup);
+  }
+  @media (min-width: 768px) {
+    .jendela {
+      max-height: 100%;
+      border: 1px solid var(--garis);
+      border-radius: var(--radius);
+      box-shadow: var(--bayangan);
+      overflow: hidden;
+    }
+    .kecil {
+      max-width: 30rem;
+    }
+    .sedang {
+      max-width: 58rem;
+      height: min(100%, 40rem);
+    }
+    .besar {
+      max-width: 68rem;
+      height: 100%;
+    }
+    .isi {
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 1.75rem 2rem;
+    }
+  }
+  @media (max-width: 767px) {
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .tutup {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+    .isi {
+      padding: 1.25rem 1.1rem 2rem;
+    }
+  }
+</style>

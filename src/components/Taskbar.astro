@@ -1,0 +1,144 @@
+---
+import { SITUS } from "~/data/situs";
+import { url } from "~/utils/url";
+
+interface Props {
+  aktif?: "beranda" | "tentang" | undefined;
+}
+const { aktif } = Astro.props;
+---
+
+<footer class="taskbar">
+  <nav aria-label="Taskbar">
+    <a class="merek" href={url()} aria-current={aktif === "beranda" ? "page" : undefined}>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path fill="currentColor" d="M3 5h7v6H3zM12 5h9v6h-9zM3 13h11v6H3zM16 13h5v6h-5z"></path>
+      </svg>
+      <span class="lebar">{SITUS.nama}<span class="pemilik">{` — ${SITUS.pemilik}`}</span></span>
+      <span class="sempit">{SITUS.namaPendek}</span>
+    </a>
+    <a class="tombol" href={url("tentang")} aria-current={aktif === "tentang" ? "page" : undefined}>Tentang</a>
+  </nav>
+  <button class="tombol tema" type="button" data-tombol-tema aria-label="Ganti ke mode terang">
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path
+        class="matahari"
+        d="M12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+      ></path>
+      <path class="bulan" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
+    </svg>
+  </button>
+  <time class="jam" data-jam transition:persist="jam"></time>
+</footer>
+
+<style>
+  .taskbar {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    height: var(--taskbar);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0 0.75rem;
+    background: var(--bilah);
+    border-top: 1px solid var(--garis);
+    view-transition-name: taskbar;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    flex: 1;
+    min-width: 0;
+  }
+  a,
+  .tombol {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.5rem;
+    padding: 0 0.75rem;
+    border: 0;
+    border-radius: 9px;
+    background: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .merek {
+    min-width: 0;
+  }
+  .merek svg {
+    flex: none;
+    color: var(--aksen);
+  }
+  .merek > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .merek .sempit {
+    display: none;
+  }
+  .pemilik {
+    font-weight: 500;
+    color: var(--teks-redup);
+  }
+  a:hover,
+  .tombol:hover {
+    background: var(--permukaan-2);
+  }
+  .tombol[aria-current] {
+    background: var(--permukaan-2);
+    box-shadow: inset 0 -3px var(--aksen);
+  }
+  .bulan,
+  :global(:root[data-tema="terang"]) .matahari {
+    display: none;
+  }
+  :global(:root[data-tema="terang"]) .bulan {
+    display: block;
+  }
+  .jam {
+    min-width: 8.2rem;
+    padding: 0 0.5rem;
+    text-align: right;
+    font-size: 0.85rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  @media (max-width: 767px) {
+    .taskbar {
+      padding: 0 0.35rem;
+    }
+    a,
+    .tombol {
+      padding: 0 0.55rem;
+      font-size: 0.8rem;
+    }
+    .merek .lebar,
+    .jam :global(.tanggal) {
+      display: none;
+    }
+    .merek .sempit {
+      display: inline;
+    }
+    .jam {
+      min-width: 3.2rem;
+      font-size: 0.8rem;
+    }
+  }
+</style>

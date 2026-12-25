@@ -1,0 +1,214 @@
+---
+import type { GetStaticPaths } from "astro";
+import { getImage } from "astro:assets";
+import { render } from "astro:content";
+import Thumbnail from "~/components/Thumbnail.astro";
+import Window from "~/components/Window.astro";
+import { cariKategori } from "~/data/kategori";
+import Desktop from "~/layouts/Desktop.astro";
+import { ambilProject, labelPeriode, type Project } from "~/utils/projects";
+import { url } from "~/utils/url";
+
+export const getStaticPaths = (async () =>
+  (await ambilProject()).map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  project: Project;
+}
+interface Tautan {
+  label: string;
+  href: string;
+}
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const kategori = cariKategori(data.kategori);
+const alamatKategori = url(`kategori/${kategori.slug}`);
+const gambarOg = data.thumbnail
+  ? (await getImage({ src: data.thumbnail, width: 1200, height: 630, fit: "cover", format: "jpg" })).src
+  : undefined;
+
+const tautan: Tautan[] = [
+  { label: "Repository GitHub", href: data.repo },
+  ...(data.demo ? [{ label: "Demo", href: data.demo }] : []),
+  ...(data.video ? [{ label: "Video", href: data.video }] : []),
+];
+---
+
+<Desktop
+  judul={data.title}
+  deskripsi={data.ringkasan}
+  halaman="project"
+  folder={kategori.slug}
+  {...gambarOg && { gambarOg }}
+>
+  <Window
+    judul={data.title}
+    jejak={[{ label: kategori.nama, href: alamatKategori }, { label: project.id }]}
+    tutupKe={alamatKategori}
+    labelTutup={`Tutup jendela, kembali ke ${kategori.nama}`}
+    folder={kategori.slug}
+    ukuran="besar"
+  >
+    <article>
+      <div class="kepala">
+        <h1>{data.title}</h1>
+        <p>{data.ringkasan}</p>
+        <ul class="tautan" aria-label="Tautan project">
+          {
+            tautan.map(({ label, href }) => (
+              <li>
+                <a href={href} target="_blank" rel="noopener">
+                  {label}
+                  <span class="khusus-pembaca">{" (membuka tab baru)"}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <aside aria-label="Properti project">
+        {
+          data.thumbnail && (
+            <div class="gambar">
+              <Thumbnail project={project} sizes="(max-width: 767px) 92vw, 272px" />
+            </div>
+          )
+        }
+        <dl>
+          <div>
+            <dt>Kategori</dt>
+            <dd><a href={alamatKategori}>{kategori.nama}</a></dd>
+          </div>
+          <div>
+            <dt>Semester</dt>
+            <dd>{labelPeriode(data)}</dd>
+          </div>
+          {
+            data.kelas && (
+              <div>
+                <dt>Kelas</dt>
+                <dd>{data.kelas}</dd>
+              </div>
+            )
+          }
+          <div>
+            <dt>Anggota</dt>
+            <dd>
+              <ul>{data.anggota.map((nama) => <li>{nama}</li>)}</ul>
+            </dd>
+          </div>
+          {
+            data.stack && data.stack.length > 0 && (
+              <div>
+                <dt>Stack</dt>
+                <dd>{data.stack.join(", ")}</dd>
+              </div>
+            )
+          }
+        </dl>
+      </aside>
+      <div class="prosa"><Content /></div>
+    </article>
+  </Window>
+</Desktop>
+
+<style>
+  article {
+    display: grid;
+    gap: 1.75rem;
+  }
+  article > * {
+    min-width: 0;
+  }
+  h1 {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+    letter-spacing: -0.02em;
+  }
+  .kepala p {
+    margin-top: 0.6rem;
+    max-width: 62ch;
+    color: var(--teks-redup);
+  }
+  .tautan {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    list-style: none;
+    margin: 1.1rem 0 0;
+    padding: 0;
+  }
+  .tautan a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.6rem;
+    padding: 0 1.1rem;
+    border: 1px solid var(--aksen);
+    border-radius: 9px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .tautan li:first-child a,
+  .tautan a:hover {
+    background: var(--aksen);
+    color: var(--aksen-teks);
+  }
+  .tautan li:first-child a:hover {
+    background: color-mix(in oklab, var(--aksen), var(--teks) 25%);
+  }
+  aside {
+    align-self: start;
+    overflow: hidden;
+    border: 1px solid var(--garis);
+    border-radius: 12px;
+    background: var(--permukaan-2);
+  }
+  .gambar {
+    border-bottom: 1px solid var(--garis);
+  }
+  dl {
+    display: grid;
+    gap: 0.85rem;
+    margin: 0;
+    padding: 1rem 1.1rem 1.1rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+  dt {
+    font-size: 0.8rem;
+    color: var(--teks-redup);
+  }
+  dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  dd ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  dd a {
+    text-underline-offset: 3px;
+  }
+  @media (min-width: 900px) {
+    article {
+      grid-template-columns: minmax(0, 1fr) 17rem;
+      grid-template-areas: "kepala aside" "prosa aside";
+      grid-template-rows: auto 1fr;
+      column-gap: 2.5rem;
+    }
+    .kepala {
+      grid-area: kepala;
+    }
+    aside {
+      grid-area: aside;
+    }
+    .prosa {
+      grid-area: prosa;
+    }
+  }
+</style>
