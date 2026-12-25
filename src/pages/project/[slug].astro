@@ -76,9 +76,10 @@ const tautan: Tautan[] = [
           }
         </ul>
       </div>
+      <div class="prosa"><Content /></div>
       <aside aria-label="Properti project">
         <div class="gambar">
-          <Thumbnail project={project} sizes="(max-width: 767px) 92vw, 272px" />
+          <Thumbnail project={project} sizes="(max-width: 899px) min(92vw, 30rem), 272px" />
         </div>
         <dl>
           <div>
@@ -124,7 +125,6 @@ const tautan: Tautan[] = [
           }
         </dl>
       </aside>
-      <div class="prosa"><Content /></div>
     </article>
   </Window>
 </Desktop>
@@ -153,7 +153,7 @@ const tautan: Tautan[] = [
   .tautan .kosong {
     display: inline-flex;
     align-items: center;
-    min-height: 2.6rem;
+    min-height: 2.75rem;
     padding: 0 1.1rem;
     border: 1px solid var(--aksen);
     border-radius: 9px;
@@ -172,16 +172,6 @@ const tautan: Tautan[] = [
   }
   .tautan li:first-child a:hover {
     background: color-mix(in oklab, var(--aksen), var(--teks) 25%);
-  }
-  aside {
-    align-self: start;
-    overflow: hidden;
-    border: 1px solid var(--garis);
-    border-radius: 12px;
-    background: var(--permukaan-2);
-  }
-  .gambar {
-    border-bottom: 1px solid var(--garis);
   }
   dl {
     display: grid;
@@ -218,6 +208,39 @@ const tautan: Tautan[] = [
   dd a {
     text-underline-offset: 3px;
   }
+  /* Satu kolom: gambar, deskripsi, lalu properti. Panelnya dilebur agar gambar bisa naik ke atas. */
+  @media (max-width: 899px) {
+    aside {
+      display: contents;
+    }
+    .gambar,
+    dl {
+      overflow: hidden;
+      border: 1px solid var(--garis);
+      border-radius: 12px;
+      background: var(--permukaan-2);
+    }
+    .gambar {
+      width: 100%;
+      max-width: 30rem;
+    }
+    .prosa {
+      order: 1;
+    }
+    dl {
+      order: 2;
+    }
+  }
+  /* Area sentuh minimal 44px; margin negatif menjaga jarak antarbaris tetap sama. */
+  @media (max-width: 767px), (max-height: 500px), (pointer: coarse) {
+    dd ul:not(.pengembang) {
+      margin-block: -0.7rem;
+    }
+    dd a {
+      display: inline-block;
+      padding-block: 0.7rem;
+    }
+  }
   @media (min-width: 900px) {
     article {
       grid-template-columns: minmax(0, 1fr) 17rem;
@@ -230,6 +253,14 @@ const tautan: Tautan[] = [
     }
     aside {
       grid-area: aside;
+      align-self: start;
+      overflow: hidden;
+      border: 1px solid var(--garis);
+      border-radius: 12px;
+      background: var(--permukaan-2);
+    }
+    .gambar {
+      border-bottom: 1px solid var(--garis);
     }
     .prosa {
       grid-area: prosa;

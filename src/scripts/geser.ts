@@ -1,8 +1,10 @@
+import { LAYAR_DESKTOP } from "~/utils/layar";
+
 /** Lebar bilah judul yang selalu tersisa di layar, supaya jendela bisa ditarik kembali. */
 const SISA_TERLIHAT = 240;
 const INTERAKTIF = "a, button, input, select";
 
-const layarLebar = window.matchMedia("(min-width: 768px)");
+const layarLebar = window.matchMedia(LAYAR_DESKTOP);
 const kurangiGerak = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // Disimpan di luar fungsi supaya posisi bertahan saat berpindah dari folder ke project.

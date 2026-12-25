@@ -1,3 +1,5 @@
+import { LAYAR_DESKTOP } from "~/utils/layar";
+
 const JARAK_TEPI = 8;
 /** Jeda sebelum submenu ditutup, supaya kursor sempat berpindah ke dalamnya. */
 const JEDA_TUTUP_SUBMENU = 220;
@@ -17,7 +19,7 @@ export function pasangMenu(signal: AbortSignal): void {
   const pemicu = menu?.querySelector<HTMLElement>("[data-pemicu-submenu]");
   if (!menu || !submenu || !pemicu) return;
 
-  const layarLebar = window.matchMedia("(min-width: 768px)");
+  const layarLebar = window.matchMedia(LAYAR_DESKTOP);
   const semuaItem = Array.from(menu.querySelectorAll<HTMLElement>(ITEM));
   const itemSubmenu = semuaItem.filter((i) => submenu.contains(i));
   const itemUtama = semuaItem.filter((i) => !submenu.contains(i));

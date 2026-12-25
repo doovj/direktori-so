@@ -43,6 +43,7 @@ const { judul, jejak, tutupKe, labelTutup, folder, semuaFolder, ukuran = "sedang
   <div class="isi" id="konten" tabindex="0" role="region" aria-label={`Isi ${judul}`} data-isi-jendela>
     <slot />
   </div>
+  {Astro.slots.has("melayang") && <div class="melayang"><slot name="melayang" /></div>}
   {Astro.slots.has("status") && <footer><slot name="status" /></footer>}
 </section>
 
@@ -69,6 +70,7 @@ const { judul, jejak, tutupKe, labelTutup, folder, semuaFolder, ukuran = "sedang
   }
   ol {
     display: flex;
+    align-items: center;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -115,13 +117,25 @@ const { judul, jejak, tutupKe, labelTutup, folder, semuaFolder, ukuran = "sedang
   .isi:focus-visible {
     outline-offset: -3px;
   }
+  /* Tanpa tinggi, jadi isinya mengambang di atas bagian bawah .isi tanpa menggeser apa pun. */
+  .melayang {
+    position: relative;
+    z-index: 4;
+    height: 0;
+  }
+  .melayang > :global(*) {
+    position: absolute;
+    bottom: 0.9rem;
+    left: 50%;
+    translate: -50% 0;
+  }
   footer {
     padding: 0.45rem 1.1rem;
     border-top: 1px solid var(--garis);
     font-size: 0.8rem;
     color: var(--teks-redup);
   }
-  @media (min-width: 768px) {
+  @media (min-width: 768px) and (min-height: 501px) {
     /* data-tarik dipasang skrip, jadi kursornya tidak menipu bila JavaScript mati. */
     .jendela[data-tarik] header {
       cursor: grab;
@@ -156,18 +170,43 @@ const { judul, jejak, tutupKe, labelTutup, folder, semuaFolder, ukuran = "sedang
       padding: 1.75rem 2rem;
     }
   }
-  @media (max-width: 767px) {
+  @media (max-width: 767px), (max-height: 500px) {
     header {
       position: sticky;
       top: 0;
       z-index: 5;
     }
+    .isi {
+      padding: 1.25rem 1.1rem 2rem;
+    }
+    /* Halaman yang bergulir, bukan .isi, jadi kontrolnya ditahan tepat di atas taskbar. */
+    .melayang {
+      position: sticky;
+      bottom: var(--taskbar);
+    }
+  }
+  /* Ruang agar kartu terakhir tidak tertutup kontrol yang mengambang. */
+  .isi:has(+ .melayang > :global(:not([hidden]))) {
+    padding-bottom: 5.5rem;
+  }
+  /* Di halaman project, "Desktop" disembunyikan supaya nama project terbaca; taskbar juga menuju ke sana. */
+  @media (max-width: 479px) {
+    li:first-child:nth-last-child(n + 3) {
+      display: none;
+    }
+    li:first-child:nth-last-child(n + 3) + li::before {
+      content: none;
+    }
+  }
+  /* Area sentuh minimal 44px. */
+  @media (max-width: 767px), (max-height: 500px), (pointer: coarse) {
     .tutup {
       width: 2.75rem;
       height: 2.75rem;
     }
-    .isi {
-      padding: 1.25rem 1.1rem 2rem;
+    li a {
+      display: inline-block;
+      padding-block: 0.7rem;
     }
   }
 </style>

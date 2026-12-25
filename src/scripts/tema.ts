@@ -9,6 +9,8 @@ function temaAktif(): Tema {
 function terapkan(tema: Tema, dokumen: Document = document): void {
   if (tema === "terang") dokumen.documentElement.dataset.tema = tema;
   else delete dokumen.documentElement.dataset.tema;
+  const warna = dokumen.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (warna) warna.content = warna.dataset[tema] ?? warna.content;
 }
 
 export function pasangTema(signal: AbortSignal): void {

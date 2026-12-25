@@ -18,7 +18,22 @@ const { aktif } = Astro.props;
     </a>
     <a class="tombol" href={url("tentang")} aria-current={aktif === "tentang" ? "page" : undefined}>Tentang</a>
   </nav>
-  <button class="tombol tema" type="button" data-tombol-tema aria-label="Ganti ke mode terang">
+  <button class="tombol ikon ganti-wallpaper" type="button" data-tombol-wallpaper aria-label="Ganti wallpaper">
+    <svg
+      viewBox="0 0 24 24"
+      width="20"
+      height="20"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M16 9h.01"></path>
+    </svg>
+  </button>
+  <button class="tombol ikon" type="button" data-tombol-tema aria-label="Ganti ke mode terang">
     <svg
       viewBox="0 0 24 24"
       width="20"
@@ -75,6 +90,12 @@ const { aktif } = Astro.props;
     font-weight: 600;
     text-decoration: none;
     cursor: pointer;
+  }
+  .tombol.ikon {
+    flex: none;
+    justify-content: center;
+    width: 2.75rem;
+    padding: 0;
   }
   .merek {
     min-width: 0;
@@ -143,7 +164,30 @@ const { aktif } = Astro.props;
       font-size: 0.8rem;
     }
   }
-  /* Ponsel terkecil: jarak dirapatkan agar nama situs tidak terpotong. */
+  /* Di ponsel, jendela menutupi seluruh wallpaper, jadi tombolnya cukup ada di beranda. */
+  @media (max-width: 767px), (max-height: 500px) {
+    :global(.berjendela) ~ .taskbar .ganti-wallpaper {
+      display: none;
+    }
+  }
+  /* Area sentuh minimal 44px. */
+  @media (max-width: 767px), (max-height: 500px), (pointer: coarse) {
+    a,
+    .tombol {
+      min-height: 2.75rem;
+    }
+  }
+  /* Isi taskbar dikurangi bertahap agar nama situs tidak terpotong. */
+  @media (max-width: 819px) {
+    .pemilik {
+      display: none;
+    }
+  }
+  @media (max-width: 389px) {
+    .jam {
+      display: none;
+    }
+  }
   @media (max-width: 359px) {
     a,
     .tombol {

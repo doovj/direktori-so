@@ -1,0 +1,57 @@
+{/* Diisi dan ditampilkan oleh src/scripts/filter.ts bila daftarnya lebih dari satu halaman. */}
+<nav class="paginasi" aria-label="Halaman daftar project" data-paginasi hidden>
+  <button type="button" aria-label="Halaman sebelumnya" title="Halaman sebelumnya" data-langkah="-1">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M15 6l-6 6 6 6"></path>
+    </svg>
+  </button>
+  <span data-nomor-halaman></span>
+  <button type="button" aria-label="Halaman berikutnya" title="Halaman berikutnya" data-langkah="1">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 6l6 6-6 6"></path>
+    </svg>
+  </button>
+</nav>
+
+<style>
+  .paginasi {
+    display: flex;
+    align-items: center;
+    padding: 0.2rem;
+    border: 1px solid var(--garis);
+    border-radius: 999px;
+    background: var(--permukaan);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+  }
+  button {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: none;
+    cursor: pointer;
+  }
+  /* aria-disabled, bukan disabled, supaya fokus keyboard tidak hilang di halaman pertama dan terakhir. */
+  button[aria-disabled="true"] {
+    color: var(--teks-redup);
+    opacity: 0.45;
+    cursor: default;
+  }
+  @media (hover: hover) {
+    button:not([aria-disabled="true"]):hover {
+      background: var(--aksen);
+      color: var(--aksen-teks);
+    }
+  }
+  span {
+    min-width: 3.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+</style>

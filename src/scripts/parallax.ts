@@ -1,3 +1,5 @@
+import { LAYAR_DESKTOP } from "~/utils/layar";
+
 interface Layer {
   elemen: HTMLElement;
   geser: number;
@@ -17,7 +19,7 @@ export function pasangParallax(signal: AbortSignal): void {
   if (layer.length === 0) return;
 
   const boleh = window.matchMedia(
-    "(min-width: 768px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+    `${LAYAR_DESKTOP} and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)`,
   );
   let bingkai = 0;
 
