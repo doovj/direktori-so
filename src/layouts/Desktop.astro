@@ -69,7 +69,8 @@ const penandaFolder = halaman === "kategori" ? "page" : "true";
     <ClientRouter />
   </head>
   <body>
-    <a class="lewati" href="#konten">Lewati ke konten</a>
+    {/* Beranda hanya berisi ikon folder, jadi tidak ada yang perlu dilewati. */}
+    {halaman !== "beranda" && <a class="lewati" href="#konten">Lewati ke konten</a>}
     <Wallpaper />
     <div class:list={["layar", halaman === "beranda" ? "beranda" : "berjendela"]}>
       <nav class="ikon" aria-label="Kategori project">
@@ -173,7 +174,7 @@ const penandaFolder = halaman === "kategori" ? "page" : "true";
     }
     .beranda {
       justify-content: flex-end;
-      gap: 1.75rem;
+      padding-top: 5rem;
       padding-inline: 1rem;
     }
     .beranda .ikon ul {

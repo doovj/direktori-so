@@ -4,38 +4,6 @@ import Desktop from "~/layouts/Desktop.astro";
 ---
 
 <Desktop judul={SITUS.nama} deskripsi={SITUS.deskripsi} halaman="beranda">
-  <div class="sambutan" id="konten" tabindex="-1">
-    <h1>Galeri Tugas Besar Sistem Operasi</h1>
-    <p>Program Studi Informatika, Universitas Siliwangi. Buka folder untuk melihat project mahasiswa.</p>
-  </div>
+  {/* Tidak terlihat; hanya untuk pembaca layar dan mesin pencari. */}
+  <h1 class="khusus-pembaca">{SITUS.nama}</h1>
 </Desktop>
-
-<style>
-  .sambutan {
-    outline: none;
-  }
-  h1 {
-    font-size: clamp(2rem, 1.2rem + 3vw, 3.6rem);
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    line-height: 1.08;
-  }
-  p {
-    margin-top: 1rem;
-    max-width: 42ch;
-    font-size: 1.05rem;
-  }
-  @media (min-width: 768px) {
-    .sambutan {
-      align-self: start;
-      justify-self: start;
-      max-width: 34rem;
-      padding: clamp(1rem, 9vh, 6rem) 0 0 clamp(1rem, 5vw, 5rem);
-    }
-  }
-  @media (max-width: 767px) {
-    .sambutan {
-      padding-top: 5rem;
-    }
-  }
-</style>

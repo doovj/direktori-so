@@ -70,7 +70,6 @@ Wallpaper terdiri dari empat layer yang bergerak dengan kecepatan berbeda. Untuk
 - Ukuran yang disarankan: 2400 × 1350 piksel. Gambar memenuhi layar dan menempel ke sisi bawah, jadi sisi kiri, kanan, atau atas bisa terpotong.
 - Layer yang tidak diganti tetap memakai gambar bawaan. Untuk memakai satu gambar utuh saja, isi `layer-1` dengan gambar itu dan layer 2 sampai 4 dengan PNG transparan.
 - Untuk gambar khusus mode terang, tambahkan `-terang`, misalnya `layer-1-terang.png`. Tanpa berkas itu, gambar yang sama dipakai di kedua mode.
-- Judul halaman utama berwarna terang di mode gelap dan gelap di mode terang. Pilih gambar yang bagian kiri atasnya cukup kontras dengan warna itu.
 
 Warna gambar bawaan bisa diubah lewat variabel CSS di bagian atas `src/styles/global.css`. Besar pergeseran tiap layer diatur di konstanta `LAYER` dalam `src/components/Wallpaper.astro`.
 
