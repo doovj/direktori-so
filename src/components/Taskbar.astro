@@ -107,7 +107,7 @@ const { aktif } = Astro.props;
     display: block;
   }
   .jam {
-    min-width: 8.2rem;
+    min-width: 9.3rem;
     margin-left: 0.25rem;
     padding: 0 0.5rem 0 0.9rem;
     border-left: 1px solid var(--garis);
@@ -116,6 +116,9 @@ const { aktif } = Astro.props;
     font-weight: 600;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+  }
+  .jam :global(.tanggal) {
+    margin-right: 0.5rem;
   }
   @media (max-width: 767px) {
     .taskbar {
