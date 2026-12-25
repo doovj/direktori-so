@@ -109,6 +109,6 @@ src/data/                data kategori dan identitas situs
 src/assets/wallpaper/    gambar wallpaper pengganti
 src/layouts/             kerangka desktop dan layout artikel
 src/components/          wallpaper, folder, jendela, taskbar, kartu
-src/scripts/             skrip klien (parallax, jendela, filter, boot, tema, jam)
+src/scripts/             skrip klien (parallax, jendela, filter, boot, tema, jam, menu klik kanan)
 src/pages/               halaman situs
 ```

@@ -1,6 +1,7 @@
 import { pasangBoot } from "./boot";
 import { pasangFilter } from "./filter";
 import { pasangJam } from "./jam";
+import { pasangMenu } from "./menu";
 import { pasangParallax } from "./parallax";
 import { pasangTema, pertahankanTema } from "./tema";
 import { pasangJendela } from "./window";
@@ -19,6 +20,7 @@ document.addEventListener("astro:page-load", () => {
   pasangParallax(signal);
   pasangFilter(signal);
   pasangJendela(signal);
+  pasangMenu(signal);
 });
 
 document.addEventListener("astro:before-swap", (e) => {

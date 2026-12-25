@@ -1,0 +1,92 @@
+---
+import { KATEGORI } from "~/data/kategori";
+import { url } from "~/utils/url";
+import IkonKategori from "./IkonKategori.astro";
+
+interface Props {
+  label?: string;
+}
+const { label = "Menu desktop" } = Astro.props;
+---
+
+{/* Dibuka oleh src/scripts/menu.ts saat area kosong desktop diklik kanan. */}
+<div class="menu" role="menu" aria-label={label} tabindex="-1" data-menu-desktop hidden>
+  {
+    KATEGORI.map((k) => (
+      <a role="menuitem" tabindex="-1" href={url(`kategori/${k.slug}`)}>
+        <IkonKategori slug={k.slug} />
+        {k.nama}
+      </a>
+    ))
+  }
+  <div class="garis" role="separator"></div>
+  {/* Belum ada fungsinya. Hapus aria-disabled saat fitur ganti wallpaper dibuat. */}
+  <button type="button" role="menuitem" tabindex="-1" aria-disabled="true">
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.8"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M16 9h.01"></path></svg>
+    Ganti Wallpaper
+  </button>
+</div>
+
+<style>
+  .menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 30;
+    min-width: 15.5rem;
+    padding: 0.4rem;
+    border: 1px solid var(--garis);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--permukaan) 88%, transparent);
+    backdrop-filter: blur(18px);
+    box-shadow: var(--bayangan);
+    outline: none;
+  }
+  a,
+  button {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    width: 100%;
+    min-height: 2.15rem;
+    padding: 0 0.7rem;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-align: left;
+    text-decoration: none;
+    cursor: default;
+  }
+  /* Kursor memindahkan fokus, jadi hanya ada satu sorotan untuk mouse dan keyboard. */
+  a:focus {
+    outline: none;
+    background: var(--aksen);
+    color: var(--aksen-teks);
+  }
+  button:focus {
+    outline: none;
+    background: var(--permukaan-2);
+  }
+  [aria-disabled="true"] {
+    color: var(--teks-redup);
+  }
+  .menu :global(svg) {
+    flex: none;
+    width: 18px;
+    height: 18px;
+  }
+  .garis {
+    height: 1px;
+    margin: 0.35rem 0.7rem;
+    background: var(--garis);
+  }
+</style>

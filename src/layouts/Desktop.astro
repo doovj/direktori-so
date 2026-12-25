@@ -3,6 +3,7 @@ import "~/styles/global.css";
 import { ClientRouter } from "astro:transitions";
 import BootScreen from "~/components/BootScreen.astro";
 import FolderIcon from "~/components/FolderIcon.astro";
+import MenuDesktop from "~/components/MenuDesktop.astro";
 import Taskbar from "~/components/Taskbar.astro";
 import Wallpaper from "~/components/Wallpaper.astro";
 import { KATEGORI, type SlugKategori } from "~/data/kategori";
@@ -89,6 +90,7 @@ const penandaFolder = halaman === "kategori" ? "page" : "true";
       </main>
     </div>
     <Taskbar aktif={halaman === "beranda" || halaman === "tentang" ? halaman : undefined} />
+    <MenuDesktop />
     <BootScreen />
     <script>
       import "~/scripts/main";
