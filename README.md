@@ -57,21 +57,21 @@ Semua data kategori ada di `src/data/kategori.ts`. Bila menambah kategori, tamba
 
 ## Mengganti wallpaper
 
-Pengunjung bisa memilih wallpaper dengan klik kanan di desktop, lalu **Ganti Wallpaper**. Pilihannya tersimpan di browser masing-masing.
+Pengunjung bisa memilih wallpaper dengan klik kanan di desktop, lalu **Ganti Wallpaper**. Pilihan wallpaper dan mode terang/gelap tersimpan di browser masing-masing (`localStorage`).
 
 | Pilihan          | Berkas                                  | Isi                                                                       |
 | ---------------- | --------------------------------------- | ------------------------------------------------------------------------- |
-| Bukit Terasering | `src/components/wallpaper/Bukit.astro`  | Bawaan. SVG empat layer yang bisa diganti dengan gambar sendiri           |
+| Kawah Gunung     | `src/components/wallpaper/Kawah.astro`  | Bawaan. Gambar malam (mode gelap) dan siang (mode terang) dengan animasi  |
+| Bukit Terasering | `src/components/wallpaper/Bukit.astro`  | SVG empat layer yang bisa diganti dengan gambar sendiri                   |
 | Garis Kontur     | `src/components/wallpaper/Kontur.astro` | SVG dengan cahaya yang menyusuri garis; warnanya mengikuti mode           |
-| Kawah Malam      | `src/components/wallpaper/Kawah.astro`  | Gambar `src/assets/wallpaper/kawah.jpg` dengan animasi di atasnya         |
 
 Nama, urutan, dan wallpaper bawaan (entri pertama) diatur di `src/data/wallpaper.ts`.
 
-Gambar `kawah.jpg` berukuran 1344 × 756 piksel, jadi agak lembut di layar besar. Bila punya versi yang lebih besar dengan komposisi yang sama, timpa berkas itu; letak animasinya tetap pas.
+Gambar kawah ada dua di `src/assets/wallpaper/`: `kawah.jpg` untuk mode gelap dan `kawah-terang.jpg` untuk mode terang. Keduanya berukuran 1344 × 756 piksel, jadi agak lembut di layar besar. Bila punya versi yang lebih besar dengan komposisi yang sama, timpa kedua berkas itu; letak animasinya tetap pas.
 
 ### Memakai gambar sendiri
 
-Wallpaper Bukit Terasering terdiri dari empat layer yang bergerak dengan kecepatan berbeda. Untuk mengganti satu layer, taruh gambar di `src/assets/wallpaper/` dengan nama berikut. Tidak ada kode yang perlu diubah.
+Wallpaper Bukit Terasering (pilih dulu lewat menu, atau jadikan entri pertama di `src/data/wallpaper.ts`) terdiri dari empat layer yang bergerak dengan kecepatan berbeda. Untuk mengganti satu layer, taruh gambar di `src/assets/wallpaper/` dengan nama berikut. Tidak ada kode yang perlu diubah.
 
 | Nama berkas   | Isi                                              | Latar transparan |
 | ------------- | ------------------------------------------------ | ---------------- |

@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
-import kawah from "~/assets/wallpaper/kawah.jpg";
+import malam from "~/assets/wallpaper/kawah.jpg";
+import siang from "~/assets/wallpaper/kawah-terang.jpg";
 import { pengacak } from "~/utils/acak";
 import Partikel from "./Partikel.astro";
 
@@ -10,6 +11,12 @@ interface Props {
 }
 const { benih = 2168 } = Astro.props;
 const acak = pengacak(benih);
+
+// Dengan loading="lazy", hanya gambar tema yang aktif yang diunduh.
+const GAMBAR = [
+  { src: malam, kelas: "hanya-gelap" },
+  { src: siang, kelas: "hanya-terang" },
+];
 
 // Letak lampu rumah pada gambar, dalam piksel gambar asli 1344 x 756.
 const LAMPU: readonly (readonly [x: number, y: number])[] = [
@@ -43,19 +50,29 @@ const riak = [
 
 <div class="layer dasar" data-geser="10">
   <div class="bidang">
-    <Image
-      src={kawah}
-      alt=""
-      widths={[828, kawah.width, 2400].filter((w) => w <= kawah.width)}
-      sizes="max(110vw, 196vh)"
-      quality={90}
-      loading="lazy"
-    />
-    {bintang.map((gaya) => <span class="bintang" style={gaya} />)}
-    <span class="bulan"></span>
+    {
+      GAMBAR.map(({ src, kelas }) => (
+        <Image
+          class={kelas}
+          src={src}
+          alt=""
+          widths={[828, src.width, 2400].filter((w) => w <= src.width)}
+          sizes="max(110vw, 196vh)"
+          quality={90}
+          loading="lazy"
+        />
+      ))
+    }
+    {bintang.map((gaya) => <span class="bintang hanya-gelap" style={gaya} />)}
+    <span class="pendar"></span>
     {riak.map((gaya) => <span class="riak" style={gaya} />)}
-    {lampu.map((gaya) => <span class="lampu" style={gaya} />)}
-    <span class="bintang-jatuh"></span>
+    {lampu.map((gaya) => <span class="lampu hanya-gelap" style={gaya} />)}
+    <span class="bintang-jatuh hanya-gelap"></span>
+    <span class="burung hanya-terang">
+      <svg viewBox="0 0 120 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M4 20q8-9 14 0q6-9 14 0M46 8q7-8 12 0q5-8 12 0M58 36q7-8 12 0q5-8 12 0M94 22q6-7 10 0q4-7 10 0"></path>
+      </svg>
+    </span>
   </div>
 </div>
 
@@ -72,12 +89,29 @@ const riak = [
 <style>
   .layer {
     --fokus-x-sempit: 68%;
-    /* Gambarnya selalu malam, jadi warnanya tidak mengikuti tema. */
     --partikel: #ffd98a;
+    --pendar-kuat: rgb(255 238 196 / 0.34);
+    --pendar-lemah: rgb(255 238 196 / 0.1);
+    --kabut-kuat: rgb(158 188 194 / 0.26);
+    --kabut-lemah: rgb(158 188 194 / 0.1);
+  }
+  :global(:root[data-tema="terang"]) .layer {
+    --partikel: #ffffff;
+    --pendar-kuat: rgb(255 246 214 / 0.6);
+    --pendar-lemah: rgb(255 246 214 / 0.2);
+    --kabut-kuat: rgb(255 255 255 / 0.42);
+    --kabut-lemah: rgb(255 255 255 / 0.16);
   }
   /* Mendekati warna gambar, terlihat sebentar sebelum gambarnya selesai dimuat. */
   .dasar {
     background: linear-gradient(#0d1c2e, #17384a 30%, #35545c 48%, #1b3441 62%, #14303a 80%, #0f2430);
+  }
+  :global(:root[data-tema="terang"]) .dasar {
+    background: linear-gradient(#74b6d6, #a9d6df 30%, #cfe6df 48%, #8dbdbb 62%, #5c9c80 80%, #3b8066);
+  }
+  :global(:root:not([data-tema="terang"])) .hanya-terang,
+  :global(:root[data-tema="terang"]) .hanya-gelap {
+    display: none;
   }
   .bidang > span {
     position: absolute;
@@ -87,13 +121,14 @@ const riak = [
     background: #eaf4ff;
     animation: berkelip ease-in-out infinite alternate;
   }
-  .bulan {
+  /* Cahaya di sekitar bulan (gelap) atau matahari (terang). */
+  .pendar {
     left: 74.7%;
     top: 28.3%;
     width: 24%;
     aspect-ratio: 1;
     translate: -50% -50%;
-    background: radial-gradient(closest-side, rgb(255 238 196 / 0.34) 18%, rgb(255 238 196 / 0.1) 50%, transparent);
+    background: radial-gradient(closest-side, var(--pendar-kuat) 18%, var(--pendar-lemah) 50%, transparent);
     animation: bernapas 8s ease-in-out infinite alternate;
   }
   .riak {
@@ -111,7 +146,7 @@ const riak = [
   }
   .kabut {
     height: 17%;
-    background: radial-gradient(closest-side, rgb(158 188 194 / 0.26), rgb(158 188 194 / 0.1) 55%, transparent);
+    background: radial-gradient(closest-side, var(--kabut-kuat), var(--kabut-lemah) 55%, transparent);
     animation: berarak ease-in-out infinite alternate;
   }
   .bintang-jatuh {
@@ -124,6 +159,31 @@ const riak = [
     rotate: -24deg;
     opacity: 0;
     animation: jatuh 19s 4s linear infinite;
+  }
+  .burung {
+    left: 22%;
+    top: 24%;
+    width: 5.5%;
+    color: #2f6f78;
+    opacity: 0.75;
+    animation: terbang 70s linear infinite;
+  }
+  .burung svg {
+    width: 100%;
+    animation: melayang-pelan 3.5s ease-in-out infinite alternate;
+  }
+  @keyframes terbang {
+    from {
+      transform: translateX(-560%);
+    }
+    to {
+      transform: translate(1500%, -90%);
+    }
+  }
+  @keyframes melayang-pelan {
+    to {
+      transform: translateY(18%) scaleY(0.72);
+    }
   }
   @keyframes berkelip {
     from {
