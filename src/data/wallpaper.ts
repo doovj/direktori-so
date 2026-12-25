@@ -6,7 +6,6 @@ interface DataWallpaper {
 /** Pilihan di menu "Ganti Wallpaper". Entri pertama menjadi bawaan. */
 export const WALLPAPER = [
   { id: "kawah", nama: "Kawah Gunung" },
-  { id: "bukit", nama: "Bukit Terasering" },
   { id: "kontur", nama: "Garis Kontur" },
 ] as const satisfies readonly DataWallpaper[];
 

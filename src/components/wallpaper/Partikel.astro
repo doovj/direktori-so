@@ -1,11 +1,11 @@
 ---
 interface Props {
   acak: () => number;
-  jumlah?: number;
+  jumlah: number;
   /** Batas atas area partikel, dalam persen tinggi layar. */
-  atas?: number;
+  atas: number;
 }
-const { acak, jumlah = 22, atas = 48 } = Astro.props;
+const { acak, jumlah, atas } = Astro.props;
 
 const partikel = Array.from({ length: jumlah }, () => {
   const ukuran = (3 + acak() * 4).toFixed(1);

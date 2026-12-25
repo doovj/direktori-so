@@ -17,20 +17,7 @@
   --label: rgb(8 20 28 / 0.72);
   --bayangan: 0 24px 60px rgb(0 0 0 / 0.5);
 
-  --langit-atas: #081521;
-  --langit-tengah: #14384a;
-  --langit-bawah: #2f6a70;
-  --benda-langit: #f6e7c1;
-  --pendar: rgb(246 231 193 / 0.22);
-  --bintang: 1;
-  --gunung-belakang: #2b5f69;
-  --gunung: #1a4350;
-  --bukit-1: #123340;
-  --bukit-2: #0d2732;
-  --bukit-3: #081a23;
-  --pematang: #2a5a60;
-  --jendela-rumah: #f5b95c;
-  --partikel: #ffd98a;
+  --langit: #14384a;
 }
 
 :root[data-tema="terang"] {
@@ -47,20 +34,7 @@
   --label: rgb(248 251 251 / 0.82);
   --bayangan: 0 24px 60px rgb(18 50 60 / 0.3);
 
-  --langit-atas: #8fcbdc;
-  --langit-tengah: #c4e4e4;
-  --langit-bawah: #fbe3bd;
-  --benda-langit: #fff6d8;
-  --pendar: rgb(255 246 216 / 0.6);
-  --bintang: 0;
-  --gunung-belakang: #a5cccb;
-  --gunung: #74aeb0;
-  --bukit-1: #5c9c84;
-  --bukit-2: #3f8268;
-  --bukit-3: #28644f;
-  --pematang: #a5cfa0;
-  --jendela-rumah: #ffe9b8;
-  --partikel: #ffffff;
+  --langit: #c4e4e4;
 }
 
 *,
@@ -73,7 +47,7 @@ html {
   font-family: "Plus Jakarta Sans Variable", system-ui, sans-serif;
   line-height: 1.6;
   color: var(--teks);
-  background: var(--langit-tengah);
+  background: var(--langit);
   -webkit-text-size-adjust: 100%;
 }
 

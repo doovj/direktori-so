@@ -1,7 +1,6 @@
 ---
 import "~/styles/wallpaper.css";
 import { WALLPAPER, WALLPAPER_BAWAAN, type IdWallpaper } from "~/data/wallpaper";
-import Bukit from "./wallpaper/Bukit.astro";
 import Kawah from "./wallpaper/Kawah.astro";
 import Kontur from "./wallpaper/Kontur.astro";
 
@@ -11,7 +10,7 @@ interface Props {
 const { bawaan = WALLPAPER_BAWAAN } = Astro.props;
 
 // Pilihan baru di data/wallpaper.ts tanpa komponen menjadi error tipe.
-const KOMPONEN = { bukit: Bukit, kontur: Kontur, kawah: Kawah } satisfies Record<IdWallpaper, unknown>;
+const KOMPONEN = { kawah: Kawah, kontur: Kontur } satisfies Record<IdWallpaper, unknown>;
 
 // Pilihan tersimpan di <html data-wallpaper>. Nilai yang tidak dikenal jatuh ke bawaan.
 const css = WALLPAPER.filter(({ id }) => id !== bawaan)
