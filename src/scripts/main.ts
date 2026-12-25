@@ -1,4 +1,5 @@
 import { pasangBoot } from "./boot";
+import { pasangFavicon } from "./favicon";
 import { pasangFilter } from "./filter";
 import { pasangJam } from "./jam";
 import { pasangMenu } from "./menu";
@@ -23,6 +24,7 @@ document.addEventListener("astro:page-load", () => {
   pasangJendela(signal);
   pasangMenu(signal);
   pasangWallpaper(signal);
+  void pasangFavicon(signal);
 });
 
 document.addEventListener("astro:before-swap", (e) => {
