@@ -1,4 +1,4 @@
-/** Setengah periode kedipan; disamakan dengan animasi kursor di Taskbar.astro. */
+/** Setengah periode kedipan; disamakan dengan animasi kursor di IkonTerminal.astro. */
 const JEDA = 550;
 
 const keDataUri = (svg: string): string => `data:image/svg+xml,${encodeURIComponent(svg)}`;

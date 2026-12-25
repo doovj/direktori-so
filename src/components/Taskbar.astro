@@ -1,6 +1,7 @@
 ---
 import { SITUS } from "~/data/situs";
 import { url } from "~/utils/url";
+import IkonTerminal from "./IkonTerminal.astro";
 
 interface Props {
   aktif?: "beranda" | "tentang" | undefined;
@@ -11,20 +12,7 @@ const { aktif } = Astro.props;
 <footer class="taskbar">
   <nav aria-label="Taskbar">
     <a class="merek" href={url()} aria-current={aktif === "beranda" ? "page" : undefined}>
-      <svg
-        viewBox="0 0 24 24"
-        width="24"
-        height="24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M3 5h18v14H3zM7 10l3 2.5L7 15"></path>
-        <path class="kursor" d="M12.5 15H17"></path>
-      </svg>
+      <IkonTerminal ukuran={24} />
       <span class="lebar">{SITUS.nama}<span class="pemilik">{` — ${SITUS.pemilik}`}</span></span>
       <span class="sempit">{SITUS.namaPendek}</span>
     </a>
@@ -90,19 +78,6 @@ const { aktif } = Astro.props;
   }
   .merek {
     min-width: 0;
-  }
-  .merek svg {
-    flex: none;
-    color: var(--terminal);
-  }
-  /* Diam bila pengunjung meminta gerakan dikurangi; aturannya ada di global.css. */
-  .kursor {
-    animation: kedip 1.1s steps(1) infinite;
-  }
-  @keyframes kedip {
-    50% {
-      opacity: 0;
-    }
   }
   .merek > span {
     overflow: hidden;
