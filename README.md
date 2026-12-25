@@ -1,6 +1,6 @@
-# Galeri Tubes Sistem Operasi
+# Galeri Final Project Sistem Operasi
 
-Website statis berisi project tugas besar mata kuliah Sistem Operasi, Program Studi Informatika, Universitas Siliwangi. Halaman utamanya berbentuk desktop: setiap kategori adalah folder, dan setiap halaman terbuka sebagai jendela.
+Website statis berisi final project mata kuliah Sistem Operasi, Program Studi Informatika, Universitas Siliwangi. Halaman utamanya berbentuk desktop: setiap kategori adalah folder, dan setiap halaman terbuka sebagai jendela.
 
 Dibuat dengan Astro, MDX, dan TypeScript.
 
@@ -59,11 +59,11 @@ Semua data kategori ada di `src/data/kategori.ts`. Bila menambah kategori, tamba
 
 Pengunjung bisa memilih wallpaper dengan klik kanan di desktop, lalu **Ganti Wallpaper**. Pilihan wallpaper dan mode terang/gelap tersimpan di browser masing-masing (`localStorage`).
 
-| Pilihan          | Berkas                                  | Isi                                                                       |
-| ---------------- | --------------------------------------- | ------------------------------------------------------------------------- |
-| Kawah Gunung     | `src/components/wallpaper/Kawah.astro`  | Bawaan. Gambar malam (mode gelap) dan siang (mode terang) dengan animasi  |
-| Bukit Terasering | `src/components/wallpaper/Bukit.astro`  | SVG empat layer yang bisa diganti dengan gambar sendiri                   |
-| Garis Kontur     | `src/components/wallpaper/Kontur.astro` | SVG dengan cahaya yang menyusuri garis; warnanya mengikuti mode           |
+| Pilihan          | Berkas                                  | Isi                                                                      |
+| ---------------- | --------------------------------------- | ------------------------------------------------------------------------ |
+| Kawah Gunung     | `src/components/wallpaper/Kawah.astro`  | Bawaan. Gambar malam (mode gelap) dan siang (mode terang) dengan animasi |
+| Bukit Terasering | `src/components/wallpaper/Bukit.astro`  | SVG empat layer yang bisa diganti dengan gambar sendiri                  |
+| Garis Kontur     | `src/components/wallpaper/Kontur.astro` | SVG dengan cahaya yang menyusuri garis; warnanya mengikuti mode          |
 
 Nama, urutan, dan wallpaper bawaan (entri pertama) diatur di `src/data/wallpaper.ts`.
 
@@ -73,12 +73,12 @@ Gambar kawah ada dua di `src/assets/wallpaper/`: `kawah.jpg` untuk mode gelap da
 
 Wallpaper Bukit Terasering (pilih dulu lewat menu, atau jadikan entri pertama di `src/data/wallpaper.ts`) terdiri dari empat layer yang bergerak dengan kecepatan berbeda. Untuk mengganti satu layer, taruh gambar di `src/assets/wallpaper/` dengan nama berikut. Tidak ada kode yang perlu diubah.
 
-| Nama berkas   | Isi                                              | Latar transparan |
-| ------------- | ------------------------------------------------ | ---------------- |
-| `layer-1.png` | Langit atau latar penuh                          | tidak perlu      |
-| `layer-2.png` | Bentuk jauh, misalnya gunung                     | ya               |
-| `layer-3.png` | Bentuk dekat, misalnya bukit atau pohon          | ya               |
-| `layer-4.png` | Elemen kecil paling depan, misalnya awan         | ya               |
+| Nama berkas   | Isi                                      | Latar transparan |
+| ------------- | ---------------------------------------- | ---------------- |
+| `layer-1.png` | Langit atau latar penuh                  | tidak perlu      |
+| `layer-2.png` | Bentuk jauh, misalnya gunung             | ya               |
+| `layer-3.png` | Bentuk dekat, misalnya bukit atau pohon  | ya               |
+| `layer-4.png` | Elemen kecil paling depan, misalnya awan | ya               |
 
 - Format yang didukung: PNG, JPG, WebP, AVIF, dan SVG. Gambar selain SVG dioptimalkan otomatis.
 - Ukuran yang disarankan: 2400 × 1350 piksel. Gambar memenuhi layar dan menempel ke sisi bawah, jadi sisi kiri, kanan, atau atas bisa terpotong.

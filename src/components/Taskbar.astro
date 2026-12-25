@@ -141,4 +141,11 @@ const { aktif } = Astro.props;
       font-size: 0.8rem;
     }
   }
+  /* Ponsel terkecil: jarak dirapatkan agar nama situs tidak terpotong. */
+  @media (max-width: 359px) {
+    a,
+    .tombol {
+      padding: 0 0.35rem;
+    }
+  }
 </style>
