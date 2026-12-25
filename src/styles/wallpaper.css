@@ -25,16 +25,18 @@
  */
 .wallpaper .bidang {
   position: absolute;
+  --lebar: max(100cqw, 177.78cqh);
   top: 50%;
-  left: 50%;
-  width: max(100cqw, 177.78cqh);
+  /* Titik fokus (0 sampai 1) diletakkan di tengah, tetapi tepi gambar tidak pernah masuk ke layar. */
+  left: clamp(100cqw - var(--lebar), 50cqw - var(--lebar) * var(--fokus-x, 0.5), 0px);
+  width: var(--lebar);
   aspect-ratio: 16 / 9;
-  transform: translate(calc(var(--fokus-x, 50%) * -1), -50%);
+  transform: translateY(-50%);
 }
 @media (max-width: 767px) {
   .wallpaper .bidang {
     /* Digeser agar bagian utama gambar tetap terlihat di layar sempit. */
-    --fokus-x: var(--fokus-x-sempit, 50%);
+    --fokus-x: var(--fokus-x-sempit, 0.5);
   }
 }
 

@@ -178,7 +178,8 @@ const penandaFolder = halaman === "kategori" ? "page" : "true";
     }
     .beranda {
       justify-content: flex-end;
-      padding-top: 5rem;
+      /* Menyusut di layar pendek agar baris folder terakhir tidak tertutup taskbar. */
+      padding-top: clamp(1rem, 100svh - 26.5rem, 5rem);
       padding-inline: 1rem;
     }
     .beranda .ikon ul {
