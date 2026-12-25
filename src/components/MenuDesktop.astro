@@ -1,5 +1,6 @@
 ---
 import { KATEGORI } from "~/data/kategori";
+import { WALLPAPER } from "~/data/wallpaper";
 import { url } from "~/utils/url";
 import IkonKategori from "./IkonKategori.astro";
 
@@ -20,8 +21,15 @@ const { label = "Menu desktop" } = Astro.props;
     ))
   }
   <div class="garis" role="separator"></div>
-  {/* Belum ada fungsinya. Hapus aria-disabled saat fitur ganti wallpaper dibuat. */}
-  <button type="button" role="menuitem" tabindex="-1" aria-disabled="true">
+  <button
+    type="button"
+    role="menuitem"
+    tabindex="-1"
+    aria-haspopup="menu"
+    aria-expanded="false"
+    aria-controls="submenu-wallpaper"
+    data-pemicu-submenu
+  >
     <svg
       viewBox="0 0 24 24"
       fill="none"
@@ -30,8 +38,37 @@ const { label = "Menu desktop" } = Astro.props;
       stroke-linecap="round"
       stroke-linejoin="round"
       aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M16 9h.01"></path></svg>
-    Ganti Wallpaper
+    <span class="teks">Ganti Wallpaper</span>
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
   </button>
+  <div class="menu submenu" id="submenu-wallpaper" role="menu" aria-label="Ganti Wallpaper" data-submenu hidden>
+    {
+      WALLPAPER.map(({ id, nama }) => (
+        <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-pilih-wallpaper={id}>
+          <svg
+            class="centang"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 12.5l4.5 4.5L19 7.5" />
+          </svg>
+          {nama}
+        </button>
+      ))
+    }
+  </div>
 </div>
 
 <style>
@@ -67,17 +104,28 @@ const { label = "Menu desktop" } = Astro.props;
     cursor: default;
   }
   /* Kursor memindahkan fokus, jadi hanya ada satu sorotan untuk mouse dan keyboard. */
-  a:focus {
+  a:focus,
+  button:focus {
     outline: none;
     background: var(--aksen);
     color: var(--aksen-teks);
   }
-  button:focus {
-    outline: none;
+  /* Pemicu tetap ditandai selama fokus berada di dalam submenu. */
+  [aria-expanded="true"]:not(:focus) {
     background: var(--permukaan-2);
   }
-  [aria-disabled="true"] {
-    color: var(--teks-redup);
+  .teks {
+    flex: 1;
+  }
+  /* Letaknya dihitung di menu.ts agar tidak keluar dari layar. */
+  .submenu {
+    position: absolute;
+    min-width: 13rem;
+    background: var(--permukaan);
+    backdrop-filter: none;
+  }
+  [aria-checked="false"] .centang {
+    visibility: hidden;
   }
   .menu :global(svg) {
     flex: none;

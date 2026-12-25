@@ -1,0 +1,48 @@
+---
+interface Props {
+  acak: () => number;
+  jumlah?: number;
+  /** Batas atas area partikel, dalam persen tinggi layar. */
+  atas?: number;
+}
+const { acak, jumlah = 22, atas = 48 } = Astro.props;
+
+const partikel = Array.from({ length: jumlah }, () => {
+  const ukuran = (3 + acak() * 4).toFixed(1);
+  return [
+    `left:${(acak() * 100).toFixed(1)}%`,
+    `top:${(atas + acak() * (94 - atas)).toFixed(1)}%`,
+    `width:${ukuran}px`,
+    `height:${ukuran}px`,
+    `--geser-x:${((acak() - 0.5) * 70).toFixed(0)}px`,
+    `--geser-y:${(-15 - acak() * 45).toFixed(0)}px`,
+    `animation-duration:${(5 + acak() * 7).toFixed(1)}s`,
+    `animation-delay:${(-acak() * 12).toFixed(1)}s`,
+  ].join(";");
+});
+---
+
+{partikel.map((gaya) => <span class="partikel" style={gaya} />)}
+
+<style>
+  .partikel {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--partikel);
+    box-shadow: 0 0 10px 2px color-mix(in srgb, var(--partikel) 55%, transparent);
+    opacity: 0.25;
+    animation: melayang ease-in-out infinite alternate;
+  }
+  @keyframes melayang {
+    40% {
+      opacity: 0.9;
+    }
+    60% {
+      opacity: 0.35;
+    }
+    to {
+      opacity: 0.8;
+      transform: translate(var(--geser-x), var(--geser-y));
+    }
+  }
+</style>

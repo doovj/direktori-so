@@ -1,0 +1,276 @@
+---
+interface Props {
+  /** Lama satu putaran cahaya di sepanjang garis, dalam detik. */
+  tempo?: number;
+}
+const { tempo = 16 } = Astro.props;
+
+interface Cahaya {
+  jalur: string;
+  warna: "biru" | "sian" | "jingga" | "hijau";
+  /** Pengali tempo; makin besar makin lambat. */
+  lambat: number;
+  /** Titik mulai putaran, 0 sampai 1. */
+  mulai: number;
+}
+
+// Semua koordinat memakai viewBox 1344 x 756.
+const GARIS_ATAS =
+  "M450 -20C446 60 500 128 610 137C700 142 745 142 790 212C825 270 845 334 916 336C985 334 1015 268 1040 200C1062 140 1085 98 1140 82C1190 66 1220 40 1232 -20";
+const GARIS_SIAN = "M950 390C1030 365 1055 280 1085 205C1112 145 1165 112 1220 114C1262 117 1290 124 1404 90";
+const GARIS_BIRU =
+  "M-60 460C60 452 95 480 135 520C165 552 195 577 243 577C320 576 370 535 430 512C490 490 540 490 610 516";
+const GARIS_JINGGA = "M920 558C1010 556 1050 525 1085 475C1120 425 1145 360 1200 338C1235 324 1270 322 1320 326";
+const GARIS_HIJAU = "M900 650C990 652 1050 640 1100 600C1150 560 1180 505 1240 489C1270 481 1295 481 1404 486";
+const GARIS_BAWAH = "M466 780C480 700 510 630 580 606C605 597 625 595 650 594";
+
+const KONTUR_ATAS = [
+  "M523 -20C515 60 555 106 630 110C720 110 770 120 812 178C842 225 858 280 910 281C968 280 1008 215 1007 160C1004 100 925 85 915 20V-20",
+  "M591 -20C582 50 615 86 690 87C775 86 815 100 850 160C872 200 888 226 918 227C950 226 968 200 967 168C962 110 900 95 894 30V-20",
+  "M686 -20C682 40 705 62 760 68C815 72 832 88 852 120C866 142 876 152 892 151C910 150 914 134 908 116C898 84 862 76 861 40C862 20 862 10 856 -20",
+  "M949 -20C950 40 975 78 1006 79C1035 78 1045 58 1070 48C1100 36 1108 20 1108 -20",
+  "M982 -20C980 25 995 43 1014 43C1040 42 1050 20 1066 -20",
+];
+const KONTUR_BAWAH = [
+  "M-60 496C50 490 90 540 130 580C160 608 200 613 245 612C310 610 350 580 400 578C430 578 442 596 438 620C430 665 390 715 350 780",
+  "M-60 545C40 540 80 570 115 610C145 642 190 643 225 642C275 640 290 630 330 632C358 634 366 652 361 676C354 705 320 730 280 780",
+  "M-60 575C45 568 75 585 105 625C130 660 155 674 190 673C225 671 240 670 260 674C280 680 284 700 275 718C266 735 250 745 230 780",
+  "M-60 650C0 615 20 614 45 616C80 620 90 645 105 665C122 690 140 696 160 706C180 718 182 738 165 780",
+];
+
+const gayaCahaya = ({ jalur, lambat, mulai }: Cahaya): string => {
+  const durasi = tempo * lambat;
+  return `offset-path:path("${jalur}");animation-duration:${durasi}s;animation-delay:${(-durasi * mulai).toFixed(1)}s`;
+};
+const CAHAYA_ATAS: Cahaya[] = [
+  { jalur: GARIS_ATAS, warna: "sian", lambat: 1.5, mulai: 0.35 },
+  { jalur: GARIS_SIAN, warna: "sian", lambat: 0.9, mulai: 0.6 },
+];
+const CAHAYA_TENGAH: Cahaya[] = [
+  { jalur: GARIS_BIRU, warna: "biru", lambat: 1.1, mulai: 0.55 },
+  { jalur: GARIS_JINGGA, warna: "jingga", lambat: 0.8, mulai: 0.3 },
+];
+const CAHAYA_BAWAH: Cahaya[] = [
+  { jalur: GARIS_HIJAU, warna: "hijau", lambat: 0.9, mulai: 0.75 },
+  { jalur: GARIS_BAWAH, warna: "biru", lambat: 0.8, mulai: 0.1 },
+];
+---
+
+<div class="layer" data-geser="6"><div class="latar"></div></div>
+
+<div class="layer" data-geser="14">
+  <div class="bidang ayun" style="--ayun:8px;animation-duration:17s">
+    <svg viewBox="0 0 1344 756">
+      <defs>
+        <linearGradient id="kontur-atas" gradientUnits="userSpaceOnUse" x1="560" y1="0" x2="900" y2="380">
+          <stop stop-color="var(--k-pita-pudar)"></stop>
+          <stop offset="1" stop-color="var(--k-pita)"></stop>
+        </linearGradient>
+        <linearGradient id="kontur-atas-kanan" gradientUnits="userSpaceOnUse" x1="960" y1="0" x2="1344" y2="0">
+          <stop stop-color="var(--k-hijau-gelap)" stop-opacity="0"></stop>
+          <stop offset="1" stop-color="var(--k-hijau-gelap)"></stop>
+        </linearGradient>
+        <linearGradient id="kontur-garis-sian" gradientUnits="userSpaceOnUse" x1="950" y1="390" x2="1330" y2="90">
+          <stop stop-color="var(--k-sian)" stop-opacity="0"></stop>
+          <stop offset="0.5" stop-color="var(--k-sian)"></stop>
+          <stop offset="1" stop-color="var(--k-sian)" stop-opacity="0.15"></stop>
+        </linearGradient>
+        {
+          (["biru", "sian", "jingga", "hijau"] as const).map((warna) => (
+            <radialGradient id={`kontur-cahaya-${warna}`}>
+              <stop stop-color="var(--k-inti)" />
+              <stop offset="0.1" stop-color={`var(--k-${warna})`} stop-opacity="0.75" />
+              <stop offset="0.4" stop-color={`var(--k-${warna})`} stop-opacity="0.2" />
+              <stop offset="1" stop-color={`var(--k-${warna})`} stop-opacity="0" />
+            </radialGradient>
+          ))
+        }
+      </defs>
+      {
+        ["url(#kontur-atas)", "url(#kontur-atas-kanan)"].map((isi) => (
+          <path
+            fill={isi}
+            d="M408 -60C412 90 480 168 590 170C690 168 742 178 790 252C830 315 850 377 916 378C980 377 1005 320 1035 258C1068 190 1115 166 1180 166C1228 168 1250 188 1290 187C1312 186 1330 180 1404 165V-60Z"
+          />
+        ))
+      }
+      <g class="garis" stroke="var(--k-biru)">
+        {KONTUR_ATAS.map((d) => <path d={d} opacity="0.32" />)}
+        <path d={GARIS_ATAS} opacity="0.7"></path>
+        <path d={GARIS_SIAN} stroke="url(#kontur-garis-sian)"></path>
+      </g>
+      {CAHAYA_ATAS.map((c) => <circle class="cahaya" r="34" fill={`url(#kontur-cahaya-${c.warna})`} style={gayaCahaya(c)} />)}
+    </svg>
+    <span class="pendar sian" style="left:82.3%;top:21.6%;width:8%"></span>
+  </div>
+</div>
+
+<div class="layer" data-geser="26">
+  <div class="bidang ayun" style="--ayun:-9px;animation-duration:21s">
+    <svg viewBox="0 0 1344 756">
+      <defs>
+        <linearGradient id="kontur-tengah" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1344" y2="0">
+          <stop stop-color="var(--k-pita-pudar)"></stop>
+          <stop offset="0.42" stop-color="var(--k-pita)"></stop>
+          <stop offset="0.68" stop-color="var(--k-pita)"></stop>
+          <stop offset="1" stop-color="var(--k-hijau-gelap)"></stop>
+        </linearGradient>
+        <linearGradient id="kontur-garis-biru" gradientUnits="userSpaceOnUse" x1="-40" y1="0" x2="610" y2="0">
+          <stop stop-color="var(--k-biru)" stop-opacity="0.25"></stop>
+          <stop offset="0.55" stop-color="var(--k-biru)"></stop>
+          <stop offset="1" stop-color="var(--k-biru)" stop-opacity="0"></stop>
+        </linearGradient>
+        <linearGradient id="kontur-garis-jingga" gradientUnits="userSpaceOnUse" x1="920" y1="0" x2="1320" y2="0">
+          <stop stop-color="var(--k-jingga)" stop-opacity="0"></stop>
+          <stop offset="0.52" stop-color="var(--k-jingga)"></stop>
+          <stop offset="1" stop-color="var(--k-jingga)" stop-opacity="0"></stop>
+        </linearGradient>
+      </defs>
+      <path
+        fill="url(#kontur-tengah)"
+        d="M-60 395C60 395 90 432 130 470C170 508 210 533 275 533C370 532 440 471 537 471C640 472 720 526 820 526C930 526 1010 470 1065 398C1120 325 1190 262 1300 262L1404 264V412C1370 402 1330 400 1290 400C1220 402 1180 445 1130 488C1075 535 1010 588 920 588C820 588 740 550 635 550C540 552 490 590 460 660C440 705 425 730 390 816H-60Z"
+      ></path>
+      <g class="garis" stroke="var(--k-biru)">
+        {KONTUR_BAWAH.map((d) => <path d={d} opacity="0.32" />)}
+        <path d={GARIS_BIRU} stroke="url(#kontur-garis-biru)"></path>
+      </g>
+    </svg>
+    <span class="pendar jingga" style="left:84.6%;top:52%;width:25%;rotate:-52deg"></span>
+    <svg viewBox="0 0 1344 756">
+      <path class="garis" d={GARIS_JINGGA} stroke="url(#kontur-garis-jingga)"></path>
+      {CAHAYA_TENGAH.map((c) => <circle class="cahaya" r="34" fill={`url(#kontur-cahaya-${c.warna})`} style={gayaCahaya(c)} />)}
+    </svg>
+  </div>
+</div>
+
+<div class="layer" data-geser="40">
+  <div class="bidang ayun" style="--ayun:7px;animation-duration:13s">
+    <svg viewBox="0 0 1344 756">
+      <defs>
+        <linearGradient id="kontur-bawah" gradientUnits="userSpaceOnUse" x1="690" y1="0" x2="1344" y2="0">
+          <stop stop-color="var(--k-hijau-gelap)" stop-opacity="0.35"></stop>
+          <stop offset="0.6" stop-color="var(--k-hijau-gelap)"></stop>
+        </linearGradient>
+        <linearGradient id="kontur-garis-hijau" gradientUnits="userSpaceOnUse" x1="900" y1="0" x2="1340" y2="0">
+          <stop stop-color="var(--k-hijau)" stop-opacity="0"></stop>
+          <stop offset="0.5" stop-color="var(--k-hijau)"></stop>
+          <stop offset="1" stop-color="var(--k-hijau)" stop-opacity="0.1"></stop>
+        </linearGradient>
+        <linearGradient id="kontur-garis-bawah" gradientUnits="userSpaceOnUse" x1="470" y1="756" x2="640" y2="594">
+          <stop stop-color="var(--k-biru)"></stop>
+          <stop offset="1" stop-color="var(--k-biru)" stop-opacity="0"></stop>
+        </linearGradient>
+      </defs>
+      <path
+        fill="url(#kontur-bawah)"
+        d="M676 816C690 705 745 653 830 652C900 650 990 652 1050 632C1110 600 1150 560 1180 520C1210 490 1260 478 1404 486V816Z"
+      ></path>
+    </svg>
+    <span class="pendar hijau" style="left:83%;top:78.5%;width:32%;rotate:-38deg"></span>
+    <svg viewBox="0 0 1344 756">
+      <g class="garis">
+        <path d={GARIS_HIJAU} stroke="url(#kontur-garis-hijau)"></path>
+        <path d={GARIS_BAWAH} stroke="url(#kontur-garis-bawah)"></path>
+      </g>
+      {CAHAYA_BAWAH.map((c) => <circle class="cahaya" r="34" fill={`url(#kontur-cahaya-${c.warna})`} style={gayaCahaya(c)} />)}
+    </svg>
+  </div>
+</div>
+
+<style>
+  .layer {
+    --fokus-x-sempit: 74%;
+    --k-latar-1: #0a1128;
+    --k-latar-2: #0d1f27;
+    --k-latar-3: #15291f;
+    --k-pita: #1a3a46;
+    --k-pita-pudar: #0c1a30;
+    --k-hijau-gelap: #1c312e;
+    --k-inti: #f4fffb;
+    --k-biru: #4b9aa6;
+    --k-sian: #5cc7b4;
+    --k-jingga: #f2a93f;
+    --k-hijau: #4fd19a;
+  }
+  :global(:root[data-tema="terang"]) .layer {
+    --k-latar-1: #dfeaf5;
+    --k-latar-2: #e6f1f0;
+    --k-latar-3: #dcebdc;
+    --k-pita: #afd3d8;
+    --k-pita-pudar: #cfe1ec;
+    --k-hijau-gelap: #bcd8c8;
+    --k-inti: #ffffff;
+    --k-biru: #3d8794;
+    --k-sian: #1f9683;
+    --k-jingga: #d9811a;
+    --k-hijau: #22a069;
+  }
+  .latar {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, var(--k-latar-1) 18%, var(--k-latar-2) 55%, var(--k-latar-3));
+  }
+  svg {
+    overflow: visible;
+  }
+  .garis {
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+  .ayun {
+    animation: mengayun ease-in-out infinite alternate;
+  }
+  .pendar {
+    position: absolute;
+    aspect-ratio: 2.2;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, var(--warna), transparent);
+    animation: berdenyut 7s ease-in-out infinite alternate;
+  }
+  .pendar.sian {
+    --warna: color-mix(in srgb, var(--k-sian) 45%, transparent);
+    aspect-ratio: 1;
+  }
+  .pendar.jingga {
+    --warna: color-mix(in srgb, var(--k-jingga) 36%, transparent);
+    animation-duration: 9s;
+  }
+  .pendar.hijau {
+    --warna: color-mix(in srgb, var(--k-hijau) 38%, transparent);
+    animation-duration: 11s;
+  }
+  /* Cahaya yang berjalan menyusuri garis. */
+  .cahaya {
+    opacity: 0;
+    offset-rotate: 0deg;
+    animation: menyusuri linear infinite;
+  }
+  @keyframes mengayun {
+    to {
+      translate: 0 var(--ayun);
+    }
+  }
+  @keyframes berdenyut {
+    from {
+      opacity: 0.55;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes menyusuri {
+    from {
+      offset-distance: 0%;
+      opacity: 0;
+    }
+    15%,
+    80% {
+      opacity: 1;
+    }
+    to {
+      offset-distance: 100%;
+      opacity: 0;
+    }
+  }
+</style>

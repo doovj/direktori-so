@@ -57,7 +57,21 @@ Semua data kategori ada di `src/data/kategori.ts`. Bila menambah kategori, tamba
 
 ## Mengganti wallpaper
 
-Wallpaper terdiri dari empat layer yang bergerak dengan kecepatan berbeda. Untuk mengganti satu layer, taruh gambar di `src/assets/wallpaper/` dengan nama berikut. Tidak ada kode yang perlu diubah.
+Pengunjung bisa memilih wallpaper dengan klik kanan di desktop, lalu **Ganti Wallpaper**. Pilihannya tersimpan di browser masing-masing.
+
+| Pilihan          | Berkas                                  | Isi                                                                       |
+| ---------------- | --------------------------------------- | ------------------------------------------------------------------------- |
+| Bukit Terasering | `src/components/wallpaper/Bukit.astro`  | Bawaan. SVG empat layer yang bisa diganti dengan gambar sendiri           |
+| Garis Kontur     | `src/components/wallpaper/Kontur.astro` | SVG dengan cahaya yang menyusuri garis; warnanya mengikuti mode           |
+| Kawah Malam      | `src/components/wallpaper/Kawah.astro`  | Gambar `src/assets/wallpaper/kawah.jpg` dengan animasi di atasnya         |
+
+Nama, urutan, dan wallpaper bawaan (entri pertama) diatur di `src/data/wallpaper.ts`.
+
+Gambar `kawah.jpg` berukuran 1344 × 756 piksel, jadi agak lembut di layar besar. Bila punya versi yang lebih besar dengan komposisi yang sama, timpa berkas itu; letak animasinya tetap pas.
+
+### Memakai gambar sendiri
+
+Wallpaper Bukit Terasering terdiri dari empat layer yang bergerak dengan kecepatan berbeda. Untuk mengganti satu layer, taruh gambar di `src/assets/wallpaper/` dengan nama berikut. Tidak ada kode yang perlu diubah.
 
 | Nama berkas   | Isi                                              | Latar transparan |
 | ------------- | ------------------------------------------------ | ---------------- |
@@ -71,7 +85,7 @@ Wallpaper terdiri dari empat layer yang bergerak dengan kecepatan berbeda. Untuk
 - Layer yang tidak diganti tetap memakai gambar bawaan. Untuk memakai satu gambar utuh saja, isi `layer-1` dengan gambar itu dan layer 2 sampai 4 dengan PNG transparan.
 - Untuk gambar khusus mode terang, tambahkan `-terang`, misalnya `layer-1-terang.png`. Tanpa berkas itu, gambar yang sama dipakai di kedua mode.
 
-Warna gambar bawaan bisa diubah lewat variabel CSS di bagian atas `src/styles/global.css`. Besar pergeseran tiap layer diatur di konstanta `LAYER` dalam `src/components/Wallpaper.astro`.
+Warna gambar bawaan bisa diubah lewat variabel CSS di bagian atas `src/styles/global.css`. Besar pergeseran tiap layer diatur di konstanta `LAYER` dalam `src/components/wallpaper/Bukit.astro`.
 
 Gambar pratinjau tautan (`public/og.jpg`, 1200 × 630 piksel) tidak ikut berubah dan perlu diganti sendiri.
 
@@ -108,7 +122,8 @@ src/content.config.ts    skema frontmatter
 src/data/                data kategori dan identitas situs
 src/assets/wallpaper/    gambar wallpaper pengganti
 src/layouts/             kerangka desktop dan layout artikel
-src/components/          wallpaper, folder, jendela, taskbar, kartu
-src/scripts/             skrip klien (parallax, jendela, filter, boot, tema, jam, menu klik kanan)
+src/components/wallpaper/ pilihan wallpaper
+src/components/          folder, jendela, taskbar, kartu
+src/scripts/             skrip klien (parallax, jendela, filter, boot, tema, jam, wallpaper, menu klik kanan)
 src/pages/               halaman situs
 ```

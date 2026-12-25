@@ -4,6 +4,7 @@ import { pasangJam } from "./jam";
 import { pasangMenu } from "./menu";
 import { pasangParallax } from "./parallax";
 import { pasangTema, pertahankanTema } from "./tema";
+import { pasangWallpaper, pertahankanWallpaper } from "./wallpaper";
 import { pasangJendela } from "./window";
 
 // Modul ini hanya dieksekusi sekali. Semua listener dipasang ulang di setiap
@@ -21,9 +22,11 @@ document.addEventListener("astro:page-load", () => {
   pasangFilter(signal);
   pasangJendela(signal);
   pasangMenu(signal);
+  pasangWallpaper(signal);
 });
 
 document.addEventListener("astro:before-swap", (e) => {
   kendali?.abort();
   pertahankanTema(e.newDocument);
+  pertahankanWallpaper(e.newDocument);
 });

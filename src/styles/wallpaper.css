@@ -1,0 +1,48 @@
+/* Dipakai bersama oleh semua pilihan di src/components/wallpaper/. */
+
+.wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  contain: strict;
+  background: var(--langit-tengah);
+  view-transition-name: wallpaper;
+}
+
+/* Dilebihkan 50px di tiap sisi agar tepinya tidak terlihat saat bergeser. */
+.wallpaper .layer {
+  position: absolute;
+  inset: -50px;
+  container-type: size;
+  pointer-events: none;
+}
+
+/*
+ * Bidang 16:9 yang selalu menutupi layer (seperti object-fit: cover).
+ * Elemen di dalamnya diposisikan dalam persen terhadap gambar, sehingga
+ * tetap menempel di tempatnya pada semua ukuran layar.
+ */
+.wallpaper .bidang {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 177.78cqh);
+  aspect-ratio: 16 / 9;
+  transform: translate(calc(var(--fokus-x, 50%) * -1), -50%);
+}
+@media (max-width: 767px) {
+  .wallpaper .bidang {
+    /* Digeser agar bagian utama gambar tetap terlihat di layar sempit. */
+    --fokus-x: var(--fokus-x-sempit, 50%);
+  }
+}
+
+.wallpaper .bidang > svg,
+.wallpaper .bidang > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}

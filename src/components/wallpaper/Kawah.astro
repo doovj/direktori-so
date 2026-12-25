@@ -1,0 +1,174 @@
+---
+import { Image } from "astro:assets";
+import kawah from "~/assets/wallpaper/kawah.jpg";
+import { pengacak } from "~/utils/acak";
+import Partikel from "./Partikel.astro";
+
+interface Props {
+  /** Benih acak untuk letak bintang dan kunang-kunang. */
+  benih?: number;
+}
+const { benih = 2168 } = Astro.props;
+const acak = pengacak(benih);
+
+// Letak lampu rumah pada gambar, dalam piksel gambar asli 1344 x 756.
+const LAMPU: readonly (readonly [x: number, y: number])[] = [
+  [360, 568],
+  [459, 574],
+  [503, 594],
+  [521, 577],
+  [553, 602],
+  [663, 618],
+  [789, 652],
+  [874, 592],
+  [933, 577],
+];
+const lampu = LAMPU.map(
+  ([x, y]) =>
+    `left:${((x / 1344) * 100).toFixed(2)}%;top:${((y / 756) * 100).toFixed(2)}%;animation-duration:${(2.5 + acak() * 4).toFixed(1)}s;animation-delay:${(-acak() * 6).toFixed(1)}s`,
+);
+const bintang = Array.from({ length: 34 }, () => {
+  const ukuran = (1.4 + acak() * 1.8).toFixed(1);
+  return `left:${(acak() * 100).toFixed(1)}%;top:${(acak() * 36).toFixed(1)}%;width:${ukuran}px;height:${ukuran}px;animation-duration:${(2 + acak() * 5).toFixed(1)}s;animation-delay:${(-acak() * 7).toFixed(1)}s`;
+});
+/** Pantulan cahaya bulan di permukaan danau: [x, y, lebar] dalam persen. */
+const riak = [
+  [64, 56.4, 5],
+  [69.5, 55.6, 4],
+  [66.5, 57.6, 7],
+  [73, 56.8, 4.5],
+  [69, 58.9, 5],
+].map(([x, y, lebar], i) => `left:${x}%;top:${y}%;width:${lebar}%;animation-delay:${-i * 1.3}s`);
+---
+
+<div class="layer dasar" data-geser="10">
+  <div class="bidang">
+    <Image
+      src={kawah}
+      alt=""
+      widths={[828, kawah.width, 2400].filter((w) => w <= kawah.width)}
+      sizes="max(110vw, 196vh)"
+      quality={90}
+      loading="lazy"
+    />
+    {bintang.map((gaya) => <span class="bintang" style={gaya} />)}
+    <span class="bulan"></span>
+    {riak.map((gaya) => <span class="riak" style={gaya} />)}
+    {lampu.map((gaya) => <span class="lampu" style={gaya} />)}
+    <span class="bintang-jatuh"></span>
+  </div>
+</div>
+
+<div class="layer" data-geser="22">
+  <div class="bidang">
+    <span class="kabut" style="left:-8%;top:52%;width:62%;animation-duration:46s"></span>
+    <span class="kabut" style="left:42%;top:62%;width:58%;animation-duration:58s;animation-direction:alternate-reverse"></span>
+    <span class="kabut" style="left:18%;top:68%;width:46%;animation-duration:38s"></span>
+  </div>
+</div>
+
+<div class="layer" data-geser="46"><Partikel acak={acak} atas={66} jumlah={24} /></div>
+
+<style>
+  .layer {
+    --fokus-x-sempit: 68%;
+    /* Gambarnya selalu malam, jadi warnanya tidak mengikuti tema. */
+    --partikel: #ffd98a;
+  }
+  /* Mendekati warna gambar, terlihat sebentar sebelum gambarnya selesai dimuat. */
+  .dasar {
+    background: linear-gradient(#0d1c2e, #17384a 30%, #35545c 48%, #1b3441 62%, #14303a 80%, #0f2430);
+  }
+  .bidang > span {
+    position: absolute;
+  }
+  .bintang {
+    border-radius: 50%;
+    background: #eaf4ff;
+    animation: berkelip ease-in-out infinite alternate;
+  }
+  .bulan {
+    left: 74.7%;
+    top: 28.3%;
+    width: 24%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, rgb(255 238 196 / 0.34) 18%, rgb(255 238 196 / 0.1) 50%, transparent);
+    animation: bernapas 8s ease-in-out infinite alternate;
+  }
+  .riak {
+    height: 2px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, transparent, rgb(236 240 220 / 0.75), transparent);
+    animation: beriak 4.5s ease-in-out infinite alternate;
+  }
+  .lampu {
+    width: 3.2%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: radial-gradient(closest-side, rgb(255 196 92 / 0.55), transparent);
+    animation: berkelip ease-in-out infinite alternate;
+  }
+  .kabut {
+    height: 17%;
+    background: radial-gradient(closest-side, rgb(158 188 194 / 0.26), rgb(158 188 194 / 0.1) 55%, transparent);
+    animation: berarak ease-in-out infinite alternate;
+  }
+  .bintang-jatuh {
+    left: 34%;
+    top: 7%;
+    width: 9%;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #f4faff, transparent);
+    rotate: -24deg;
+    opacity: 0;
+    animation: jatuh 19s 4s linear infinite;
+  }
+  @keyframes berkelip {
+    from {
+      opacity: 0.25;
+    }
+    to {
+      opacity: 0.95;
+    }
+  }
+  @keyframes bernapas {
+    from {
+      opacity: 0.45;
+    }
+  }
+  @keyframes beriak {
+    from {
+      opacity: 0.1;
+      transform: translateX(-12%) scaleX(0.7);
+    }
+    to {
+      opacity: 0.8;
+      transform: translateX(12%);
+    }
+  }
+  @keyframes berarak {
+    from {
+      transform: translateX(-11%);
+    }
+    to {
+      transform: translateX(14%);
+    }
+  }
+  /* Melesat sekitar satu detik, lalu diam sampai putaran berikutnya. */
+  @keyframes jatuh {
+    0% {
+      opacity: 0;
+      transform: translateX(0);
+    }
+    1.5% {
+      opacity: 0.9;
+    }
+    5.5%,
+    100% {
+      opacity: 0;
+      transform: translateX(-260%);
+    }
+  }
+</style>
