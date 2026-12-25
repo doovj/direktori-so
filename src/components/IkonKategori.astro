@@ -13,8 +13,19 @@ const GAMBAR: Record<SlugKategori, string> = {
   "manajemen-memori": "M2 6h20v10H2zM7 9.5v3M12 9.5v3M17 9.5v3M5 16v3M9 16v3M15 16v3M19 16v3",
   // Hard disk: casing, piringan, label, dan lampu indikator.
   "manajemen-berkas": "M6.5 2.5h11a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM12 5.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9zM12 10h.01M8.5 18h3.5M15.5 18h.01",
-  "manajemen-io": "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 10a2 2 0 1 0 0 4a2 2 0 0 0 0-4zM18 6l-4.5 4.5",
-  distro: "M3 5h18v14H3zM7 10l3 2.5L7 15M12.5 15H17",
+  // Keyboard: badan membulat, dua baris tombol, dan spasi.
+  "manajemen-io": "M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM6 9h.01M10 9h.01M14 9h.01M18 9h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M8 15.5h8",
+  // Tux: garisnya hanya kedua kaki, badannya ada di SILUET.
+  distro: "M5 16.8C4 17.2 3.6 18.3 2.6 19C1.8 19.7 2.2 20.6 3.2 20.9L6.6 22C8.2 22.4 9.3 21.3 9 19.8C8.6 18 6.6 16.2 5 16.8zM19 16.8C20 17.2 20.4 18.3 21.4 19C22.2 19.7 21.8 20.6 20.8 20.9L17.4 22C15.8 22.4 14.7 21.3 15 19.8C15.4 18 17.4 16.2 19 16.8z",
+};
+
+// Bidang terisi untuk ikon yang tidak cukup digambar dengan garis (mata, paruh, dan perut Tux berlubang).
+const SILUET: Partial<Record<SlugKategori, string>> = {
+  distro:
+    "M12 1C9 1 7.2 3.1 7.2 6V8.5C7.2 10 6.2 11 5.2 12.5C4.3 13.9 4 15.2 3.9 16.8L5 17C7 16.6 9 18.3 9.2 20.5H14.8C15 18.3 17 16.6 19 17L20.1 16.8C20 15.2 19.7 13.9 18.8 12.5C17.8 11 16.8 10 16.8 8.5V6C16.8 3.1 15 1 12 1z" +
+    "M10.3 4.3a1.15 1.5 0 1 0 0 3a1.15 1.5 0 1 0 0-3zM13.7 4.3a1.15 1.5 0 1 0 0 3a1.15 1.5 0 1 0 0-3z" +
+    "M12 8L14.2 9.2L12 10.6L9.8 9.2z" +
+    "M12 11.8C9.8 11.8 8.4 13.2 7.9 14.9C9.6 15.8 10.9 17.4 11.3 19.2H12.7C13.1 17.4 14.4 15.8 16.1 14.9C15.6 13.2 14.2 11.8 12 11.8z",
 };
 const { slug } = Astro.props;
 ---
@@ -26,4 +37,8 @@ const { slug } = Astro.props;
   stroke-width="1.8"
   stroke-linecap="round"
   stroke-linejoin="round"
-  aria-hidden="true"><path d={GAMBAR[slug]}></path></svg>
+  aria-hidden="true"
+>
+  {SILUET[slug] && <path fill="currentColor" fill-rule="evenodd" stroke="none" d={SILUET[slug]} />}
+  <path d={GAMBAR[slug]}></path>
+</svg>
