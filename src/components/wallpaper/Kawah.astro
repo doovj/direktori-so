@@ -47,21 +47,22 @@ const riak = [
   [69, 58.9, 5],
 ].map(([x, y, lebar], i) => `left:${x}%;top:${y}%;width:${lebar}%;animation-delay:${-i * 1.3}s`);
 /**
- * Bintang jatuh muncul bergantian: [x, y, kemiringan] dalam persen dan derajat.
+ * Bintang jatuh muncul bergantian: [x, y, kemiringan, x di ponsel] dalam persen dan derajat.
  * Kemiringan negatif melesat ke kiri bawah, sekitar 200 ke kanan bawah.
  * Letaknya dipilih agar lintasannya tetap di langit dan tidak menabrak bulan atau gunung.
+ * Di ponsel gambarnya terpotong, jadi x dihitung terhadap layar, bukan gambar.
  */
-const JEDA_JATUH = 7;
+const JEDA_JATUH = 15;
 const bintangJatuh = [
-  [34, 9, -24],
-  [52, 9, 196],
-  [20, 14, 200],
-  [62, 9, -35],
-  [80, 10, 204],
-  [46, 10, -28],
+  [34, 9, -24, 74],
+  [52, 9, 196, 4],
+  [20, 14, 200, 20],
+  [62, 9, -35, 64],
+  [80, 10, 204, 30],
+  [46, 10, -28, 54],
 ].map(
-  ([x, y, miring], i, { length }) =>
-    `left:${x}%;top:${y}%;rotate:${miring}deg;animation-duration:${length * JEDA_JATUH}s;animation-delay:${4 + i * JEDA_JATUH}s`,
+  ([x, y, miring, xSempit], i, { length }) =>
+    `--x:${x}%;--x-sempit:${xSempit}%;--y:${y}%;rotate:${miring}deg;animation-duration:${length * JEDA_JATUH}s;animation-delay:${4 + i * JEDA_JATUH}s`,
 );
 ---
 
@@ -84,12 +85,14 @@ const bintangJatuh = [
     <span class="pendar"></span>
     {riak.map((gaya) => <span class="riak" style={gaya} />)}
     {lampu.map((gaya) => <span class="lampu hanya-gelap" style={gaya} />)}
-    {bintangJatuh.map((gaya) => <span class="bintang-jatuh hanya-gelap" style={gaya} />)}
     <span class="burung hanya-terang">
       <svg viewBox="0 0 120 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
         <path d="M4 20q8-9 14 0q6-9 14 0M46 8q7-8 12 0q5-8 12 0M58 36q7-8 12 0q5-8 12 0M94 22q6-7 10 0q4-7 10 0"></path>
       </svg>
     </span>
+  </div>
+  <div class="bidang jalur-jatuh">
+    {bintangJatuh.map((gaya) => <span class="bintang-jatuh hanya-gelap" style={gaya} />)}
   </div>
 </div>
 
@@ -167,12 +170,29 @@ const bintangJatuh = [
     animation: berarak ease-in-out infinite alternate;
   }
   .bintang-jatuh {
+    left: var(--x);
+    top: var(--y);
     width: 9%;
     height: 2px;
     border-radius: 2px;
     background: linear-gradient(90deg, #f4faff, transparent);
     opacity: 0;
     animation: jatuh linear infinite;
+  }
+  /* Ponsel, tegak maupun mendatar. */
+  @media (max-width: 767px), (max-height: 500px) {
+    /* Seukuran layar: 50px adalah kelebihan sisi .layer di wallpaper.css. */
+    .bidang.jalur-jatuh {
+      inset: 50px;
+      width: auto;
+      aspect-ratio: auto;
+      transform: none;
+    }
+    .bintang-jatuh {
+      left: var(--x-sempit);
+      top: calc(var(--y) - 5%);
+      width: min(24%, 24vh);
+    }
   }
   .burung {
     left: 22%;
