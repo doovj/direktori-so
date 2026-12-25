@@ -22,7 +22,7 @@ const { judul, jejak, tutupKe, labelTutup, folder, semuaFolder, ukuran = "sedang
 ---
 
 <section class:list={["jendela", ukuran]} aria-label={judul} data-jendela data-folder={folder} data-semua-folder={semuaFolder?.join(" ")}>
-  <header>
+  <header data-pegangan>
     <nav aria-label="Lokasi">
       <ol>
         <li><a href={url()}>Desktop</a></li>
@@ -122,6 +122,16 @@ const { judul, jejak, tutupKe, labelTutup, folder, semuaFolder, ukuran = "sedang
     color: var(--teks-redup);
   }
   @media (min-width: 768px) {
+    /* data-tarik dipasang skrip, jadi kursornya tidak menipu bila JavaScript mati. */
+    .jendela[data-tarik] header {
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+    .jendela[data-tarik="aktif"] header {
+      cursor: grabbing;
+    }
     .jendela {
       max-height: 100%;
       border: 1px solid var(--garis);

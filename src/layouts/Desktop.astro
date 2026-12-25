@@ -142,6 +142,8 @@ const penandaFolder = halaman === "kategori" ? "page" : "true";
       grid-template-rows: minmax(0, 1fr);
       gap: 1rem;
       height: calc(100dvh - var(--taskbar));
+      /* Jendela yang digeser keluar layar tidak boleh membuat halaman ikut tergulir. */
+      overflow: clip;
       padding: 1rem;
     }
     .ikon ul {

@@ -1,6 +1,7 @@
 import { pasangBoot } from "./boot";
 import { pasangFavicon } from "./favicon";
 import { pasangFilter } from "./filter";
+import { pasangGeser, pulihkanPosisi } from "./geser";
 import { pasangJam } from "./jam";
 import { pasangMenu } from "./menu";
 import { pasangParallax } from "./parallax";
@@ -22,6 +23,7 @@ document.addEventListener("astro:page-load", () => {
   pasangParallax(signal);
   pasangFilter(signal);
   pasangJendela(signal);
+  pasangGeser(signal);
   pasangMenu(signal);
   pasangWallpaper(signal);
   void pasangFavicon(signal);
@@ -32,3 +34,5 @@ document.addEventListener("astro:before-swap", (e) => {
   pertahankanTema(e.newDocument);
   pertahankanWallpaper(e.newDocument);
 });
+
+document.addEventListener("astro:after-swap", pulihkanPosisi);

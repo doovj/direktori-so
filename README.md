@@ -103,6 +103,6 @@ src/assets/wallpaper/    gambar wallpaper pengganti
 src/layouts/             kerangka desktop dan layout artikel
 src/components/wallpaper/ pilihan wallpaper
 src/components/          folder, jendela, taskbar, kartu
-src/scripts/             skrip klien (parallax, jendela, filter, boot, tema, jam, wallpaper, menu klik kanan)
+src/scripts/             skrip klien (parallax, jendela, geser jendela, filter, boot, tema, jam, wallpaper, menu klik kanan)
 src/pages/               halaman situs
 ```
