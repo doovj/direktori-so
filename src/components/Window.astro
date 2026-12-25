@@ -14,19 +14,21 @@ interface Props {
   tutupKe: string;
   labelTutup: string;
   folder?: SlugKategori;
+  /** Semua folder yang memuat isi jendela ini; tombol tutup kembali ke folder asal pengunjung. */
+  semuaFolder?: readonly SlugKategori[];
   ukuran?: "kecil" | "sedang" | "besar";
 }
-const { judul, jejak, tutupKe, labelTutup, folder, ukuran = "sedang" } = Astro.props;
+const { judul, jejak, tutupKe, labelTutup, folder, semuaFolder, ukuran = "sedang" } = Astro.props;
 ---
 
-<section class:list={["jendela", ukuran]} aria-label={judul} data-jendela data-folder={folder}>
+<section class:list={["jendela", ukuran]} aria-label={judul} data-jendela data-folder={folder} data-semua-folder={semuaFolder?.join(" ")}>
   <header>
     <nav aria-label="Lokasi">
       <ol>
         <li><a href={url()}>Desktop</a></li>
         {
           jejak.map(({ label, href }) => (
-            <li>{href ? <a href={href}>{label}</a> : <span aria-current="page">{label}</span>}</li>
+            <li>{href ? <a href={href} data-jejak>{label}</a> : <span aria-current="page">{label}</span>}</li>
           ))
         }
       </ol>

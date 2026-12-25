@@ -11,7 +11,7 @@ interface Props {
 }
 const { project, sizes } = Astro.props;
 const { thumbnail, kategori } = project.data;
-const { warna } = cariKategori(kategori);
+const { slug, warna } = cariKategori(kategori[0]!);
 ---
 
 {
@@ -26,7 +26,7 @@ const { warna } = cariKategori(kategori);
     />
   ) : (
     <div class="thumbnail cadangan" style={`--warna:${warna}`} aria-hidden="true">
-      <IkonKategori slug={kategori} />
+      <IkonKategori slug={slug} />
     </div>
   )
 }

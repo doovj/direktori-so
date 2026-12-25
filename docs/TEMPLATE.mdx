@@ -3,20 +3,25 @@
 # Nama berkas menjadi alamat halaman, mis. simulator-fifo.mdx -> /project/simulator-fifo/
 
 title: Judul Project                       # wajib
-# Pilih satu: manajemen-proses | manajemen-memori | manajemen-berkas | manajemen-io | distro
-kategori: manajemen-proses                 # wajib
+# Pilih satu atau lebih; yang pertama menjadi kategori utama:
+# manajemen-proses | manajemen-memori | manajemen-berkas | manajemen-io | distro
+kategori:                                  # wajib, minimal 1
+  - manajemen-proses
 ringkasan: Satu kalimat tentang project.   # wajib, maksimal 160 karakter
 tahun: 2026                                # wajib
 semester: ganjil                           # wajib: ganjil | genap
-anggota:                                   # wajib, minimal 1; nama saja, tanpa NIM
-  - Nama Anggota Pertama
-  - Nama Anggota Kedua
-repo: https://github.com/username/nama-repo # wajib
+anggota:                                   # wajib, minimal 1; NPM dalam tanda kutip
+  - nama: Nama Anggota Pertama
+    npm: "257006111000"
+  - nama: Nama Anggota Kedua
+    npm: "257006111001"
+# Ketiga tautan wajib ditulis; isi "-" bila tidak ada.
+repo: https://github.com/username/nama-repo
+video: https://youtu.be/xxxxxxxxxxx
+produk: "-"
 
 # Opsional: hapus tanda # di depan baris yang dipakai.
 # kelas: A
-# demo: https://contoh-demo.com
-# video: https://youtu.be/xxxxxxxxxxx
 # thumbnail: ./_gambar/nama-gambar.png     # simpan di src/content/projects/_gambar/
 # stack:
 #   - Python

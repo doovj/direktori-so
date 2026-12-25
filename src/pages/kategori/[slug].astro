@@ -23,7 +23,7 @@ const tahun = [...new Set(daftar.map((p) => p.data.tahun))];
   judul={kategori.nama}
   deskripsi={`Final project Sistem Operasi kategori ${kategori.nama}: ${kategori.deskripsi}`}
   halaman="kategori"
-  folder={kategori.slug}
+  folder={[kategori.slug]}
 >
   <Window
     judul={kategori.nama}

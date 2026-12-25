@@ -15,11 +15,11 @@ interface Props {
   deskripsi: string;
   halaman: "beranda" | "tentang" | "kategori" | "project" | "404";
   /** Folder yang ditandai terbuka di desktop. */
-  folder?: SlugKategori;
+  folder?: readonly SlugKategori[];
   /** Alamat gambar Open Graph tanpa domain; bawaannya gambar umum situs. */
   gambarOg?: string;
 }
-const { judul, deskripsi, halaman, folder, gambarOg = aset("og.jpg") } = Astro.props;
+const { judul, deskripsi, halaman, folder = [], gambarOg = aset("og.jpg") } = Astro.props;
 
 const judulLengkap = halaman === "beranda" ? `${SITUS.nama} | ${SITUS.pemilik}` : `${judul} | ${SITUS.nama}`;
 const kanonik = new URL(Astro.url.pathname, Astro.site);
@@ -81,7 +81,7 @@ const penandaFolder = halaman === "kategori" ? "page" : "true";
           {
             KATEGORI.map((k) => (
               <li>
-                <FolderIcon kategori={k} terbuka={k.slug === folder ? penandaFolder : undefined} />
+                <FolderIcon kategori={k} terbuka={folder.includes(k.slug) ? penandaFolder : undefined} />
               </li>
             ))
           }

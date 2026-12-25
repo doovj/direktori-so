@@ -7,7 +7,7 @@ export type Project = CollectionEntry<"projects">;
 export async function ambilProject(kategori?: SlugKategori): Promise<Project[]> {
   const semua = await getCollection(
     "projects",
-    ({ data }) => !data.draft && (kategori === undefined || data.kategori === kategori),
+    ({ data }) => !data.draft && (kategori === undefined || data.kategori.includes(kategori)),
   );
   return semua.sort(
     (a, b) => b.data.tahun - a.data.tahun || a.data.title.localeCompare(b.data.title, "id"),

@@ -20,21 +20,23 @@ interface Props {
 }
 interface Tautan {
   label: string;
+  /** "-" bila tidak tersedia. */
   href: string;
 }
 const { project } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
-const kategori = cariKategori(data.kategori);
+const semuaKategori = data.kategori.map(cariKategori);
+const kategori = semuaKategori[0]!;
 const alamatKategori = url(`kategori/${kategori.slug}`);
 const gambarOg = data.thumbnail
   ? (await getImage({ src: data.thumbnail, width: 1200, height: 630, fit: "cover", format: "jpg" })).src
   : undefined;
 
 const tautan: Tautan[] = [
-  { label: "Repository GitHub", href: data.repo },
-  ...(data.demo ? [{ label: "Demo", href: data.demo }] : []),
-  ...(data.video ? [{ label: "Video", href: data.video }] : []),
+  { label: "Repository", href: data.repo },
+  { label: "Video Demo", href: data.video },
+  { label: "Produk", href: data.produk },
 ];
 ---
 
@@ -42,7 +44,7 @@ const tautan: Tautan[] = [
   judul={data.title}
   deskripsi={data.ringkasan}
   halaman="project"
-  folder={kategori.slug}
+  folder={data.kategori}
   {...gambarOg && { gambarOg }}
 >
   <Window
@@ -51,37 +53,39 @@ const tautan: Tautan[] = [
     tutupKe={alamatKategori}
     labelTutup={`Tutup jendela, kembali ke ${kategori.nama}`}
     folder={kategori.slug}
+    semuaFolder={data.kategori}
     ukuran="besar"
   >
     <article>
       <div class="kepala">
         <h1>{data.title}</h1>
-        <p>{data.ringkasan}</p>
         <ul class="tautan" aria-label="Tautan project">
           {
             tautan.map(({ label, href }) => (
               <li>
-                <a href={href} target="_blank" rel="noopener">
-                  {label}
-                  <span class="khusus-pembaca">{" (membuka tab baru)"}</span>
-                </a>
+                {href === "-" ? (
+                  <span class="kosong">{label}: -</span>
+                ) : (
+                  <a href={href} target="_blank" rel="noopener">
+                    {label}
+                    <span class="khusus-pembaca">{" (membuka tab baru)"}</span>
+                  </a>
+                )}
               </li>
             ))
           }
         </ul>
       </div>
       <aside aria-label="Properti project">
-        {
-          data.thumbnail && (
-            <div class="gambar">
-              <Thumbnail project={project} sizes="(max-width: 767px) 92vw, 272px" />
-            </div>
-          )
-        }
+        <div class="gambar">
+          <Thumbnail project={project} sizes="(max-width: 767px) 92vw, 272px" />
+        </div>
         <dl>
           <div>
             <dt>Kategori</dt>
-            <dd><a href={alamatKategori}>{kategori.nama}</a></dd>
+            <dd>
+              <ul>{semuaKategori.map((k) => <li><a href={url(`kategori/${k.slug}`)}>{k.nama}</a></li>)}</ul>
+            </dd>
           </div>
           <div>
             <dt>Semester</dt>
@@ -96,9 +100,18 @@ const tautan: Tautan[] = [
             )
           }
           <div>
-            <dt>Anggota</dt>
+            <dt>Pengembang</dt>
             <dd>
-              <ul>{data.anggota.map((nama) => <li>{nama}</li>)}</ul>
+              <ul class="pengembang">
+                {
+                  data.anggota.map(({ nama, npm }) => (
+                    <li>
+                      {nama}
+                      <span class="npm">{npm}</span>
+                    </li>
+                  ))
+                }
+              </ul>
             </dd>
           </div>
           {
@@ -128,11 +141,6 @@ const tautan: Tautan[] = [
     font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
     letter-spacing: -0.02em;
   }
-  .kepala p {
-    margin-top: 0.6rem;
-    max-width: 62ch;
-    color: var(--teks-redup);
-  }
   .tautan {
     display: flex;
     flex-wrap: wrap;
@@ -141,7 +149,8 @@ const tautan: Tautan[] = [
     margin: 1.1rem 0 0;
     padding: 0;
   }
-  .tautan a {
+  .tautan a,
+  .tautan .kosong {
     display: inline-flex;
     align-items: center;
     min-height: 2.6rem;
@@ -151,6 +160,10 @@ const tautan: Tautan[] = [
     font-size: 0.9rem;
     font-weight: 700;
     text-decoration: none;
+  }
+  .tautan .kosong {
+    border-color: var(--garis);
+    color: var(--teks-redup);
   }
   .tautan li:first-child a,
   .tautan a:hover {
@@ -190,6 +203,17 @@ const tautan: Tautan[] = [
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+  .pengembang {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .npm {
+    display: block;
+    font-size: 0.82rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    color: var(--teks-redup);
   }
   dd a {
     text-underline-offset: 3px;

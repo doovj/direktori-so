@@ -29,27 +29,25 @@ Buka alamat yang muncul di terminal, biasanya `http://localhost:4321`.
 3. Bila ada gambar, simpan di `src/content/projects/_gambar/` lalu tulis `thumbnail: ./_gambar/nama.png`. Rasio terbaik 16:9, lebar minimal 960 piksel.
 4. Jalankan `npm run build` untuk memastikan isinya benar.
 
-Project otomatis muncul di folder kategorinya.
+Project otomatis muncul di folder kategorinya. Project multi-topik bisa punya beberapa kategori dan muncul di setiap foldernya; kategori yang ditulis pertama menjadi kategori utama.
 
-| Field       | Wajib | Keterangan                                                                                |
-| ----------- | ----- | ----------------------------------------------------------------------------------------- |
-| `title`     | ya    | Judul project                                                                             |
-| `kategori`  | ya    | `manajemen-proses`, `manajemen-memori`, `manajemen-berkas`, `manajemen-io`, atau `distro` |
-| `ringkasan` | ya    | Maksimal 160 karakter; tampil di kartu dan pratinjau tautan                               |
-| `tahun`     | ya    | Angka, misalnya `2026`                                                                    |
-| `semester`  | ya    | `ganjil` atau `genap`                                                                     |
-| `anggota`   | ya    | Daftar nama, minimal satu. Tanpa NIM; angka ditolak                                       |
-| `repo`      | ya    | URL lengkap                                                                               |
-| `kelas`     |       | Misalnya `A`                                                                              |
-| `demo`      |       | URL demo web                                                                              |
-| `video`     |       | URL video, cocok untuk project CLI atau distro                                            |
-| `thumbnail` |       | Bila kosong, gambar cadangan sesuai kategori dipakai                                      |
-| `stack`     |       | Daftar teknologi                                                                          |
-| `draft`     |       | `true` untuk menyembunyikan project                                                       |
+| Field       | Wajib | Keterangan                                                                                              |
+| ----------- | ----- | ------------------------------------------------------------------------------------------------------- |
+| `title`     | ya    | Judul project                                                                                           |
+| `kategori`  | ya    | Daftar berisi `manajemen-proses`, `manajemen-memori`, `manajemen-berkas`, `manajemen-io`, atau `distro` |
+| `ringkasan` | ya    | Maksimal 160 karakter; tampil di kartu dan pratinjau tautan                                             |
+| `tahun`     | ya    | Angka, misalnya `2026`                                                                                  |
+| `semester`  | ya    | `ganjil` atau `genap`                                                                                   |
+| `anggota`   | ya    | Daftar pengembang, minimal satu. Tiap orang berisi `nama` dan `npm`; NPM ditulis dalam tanda kutip      |
+| `repo`      | ya    | URL lengkap, atau `"-"` bila tidak ada                                                                  |
+| `video`     | ya    | URL video demo, atau `"-"` bila tidak ada                                                               |
+| `produk`    | ya    | URL produk (web, rilis, atau berkas), atau `"-"` bila tidak ada                                         |
+| `kelas`     |       | Misalnya `A`                                                                                            |
+| `thumbnail` |       | Bila kosong, gambar cadangan sesuai kategori utama dipakai                                              |
+| `stack`     |       | Daftar teknologi                                                                                        |
+| `draft`     |       | `true` untuk menyembunyikan project                                                                     |
 
 Build sengaja gagal bila ada field wajib yang kosong, nilai yang salah, atau nama field yang salah ketik. Pesan galatnya menyebutkan berkas dan field yang bermasalah.
-
-Tiga project berawalan `contoh-` hanya untuk menguji tampilan. Hapus ketiganya, beserta `_gambar/contoh-round-robin.png`, setelah project asli tersedia.
 
 ### Mengubah kategori
 
