@@ -46,6 +46,23 @@ const riak = [
   [73, 56.8, 4.5],
   [69, 58.9, 5],
 ].map(([x, y, lebar], i) => `left:${x}%;top:${y}%;width:${lebar}%;animation-delay:${-i * 1.3}s`);
+/**
+ * Bintang jatuh muncul bergantian: [x, y, kemiringan] dalam persen dan derajat.
+ * Kemiringan negatif melesat ke kiri bawah, sekitar 200 ke kanan bawah.
+ * Letaknya dipilih agar lintasannya tetap di langit dan tidak menabrak bulan atau gunung.
+ */
+const JEDA_JATUH = 7;
+const bintangJatuh = [
+  [34, 9, -24],
+  [52, 9, 196],
+  [20, 14, 200],
+  [62, 9, -35],
+  [80, 10, 204],
+  [46, 10, -28],
+].map(
+  ([x, y, miring], i, { length }) =>
+    `left:${x}%;top:${y}%;rotate:${miring}deg;animation-duration:${length * JEDA_JATUH}s;animation-delay:${4 + i * JEDA_JATUH}s`,
+);
 ---
 
 <div class="layer dasar" data-geser="10">
@@ -67,7 +84,7 @@ const riak = [
     <span class="pendar"></span>
     {riak.map((gaya) => <span class="riak" style={gaya} />)}
     {lampu.map((gaya) => <span class="lampu hanya-gelap" style={gaya} />)}
-    <span class="bintang-jatuh hanya-gelap"></span>
+    {bintangJatuh.map((gaya) => <span class="bintang-jatuh hanya-gelap" style={gaya} />)}
     <span class="burung hanya-terang">
       <svg viewBox="0 0 120 50" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
         <path d="M4 20q8-9 14 0q6-9 14 0M46 8q7-8 12 0q5-8 12 0M58 36q7-8 12 0q5-8 12 0M94 22q6-7 10 0q4-7 10 0"></path>
@@ -150,15 +167,12 @@ const riak = [
     animation: berarak ease-in-out infinite alternate;
   }
   .bintang-jatuh {
-    left: 34%;
-    top: 7%;
     width: 9%;
     height: 2px;
     border-radius: 2px;
     background: linear-gradient(90deg, #f4faff, transparent);
-    rotate: -24deg;
     opacity: 0;
-    animation: jatuh 19s 4s linear infinite;
+    animation: jatuh linear infinite;
   }
   .burung {
     left: 22%;
@@ -216,16 +230,16 @@ const riak = [
       transform: translateX(14%);
     }
   }
-  /* Melesat sekitar satu detik, lalu diam sampai putaran berikutnya. */
+  /* Melesat sekitar satu detik dari putaran 90 detik, lalu diam sampai gilirannya lagi. */
   @keyframes jatuh {
     0% {
       opacity: 0;
       transform: translateX(0);
     }
-    1.5% {
+    0.32% {
       opacity: 0.9;
     }
-    5.5%,
+    1.17%,
     100% {
       opacity: 0;
       transform: translateX(-260%);
