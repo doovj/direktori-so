@@ -6,6 +6,7 @@ import Thumbnail from "~/components/Thumbnail.astro";
 import Window from "~/components/Window.astro";
 import { cariKategori } from "~/data/kategori";
 import Desktop from "~/layouts/Desktop.astro";
+import { absolut, remahLd, type JsonLd } from "~/utils/jsonld";
 import { ambilProject, labelPeriode, type Project } from "~/utils/projects";
 import { url } from "~/utils/url";
 
@@ -28,10 +29,31 @@ const { data } = project;
 const { Content } = await render(project);
 const semuaKategori = data.kategori.map(cariKategori);
 const kategori = semuaKategori[0]!;
+const tautanLain = [data.repo, data.produk].filter((href) => href !== "-");
 const alamatKategori = url(`kategori/${kategori.slug}`);
 const gambarOg = data.thumbnail
   ? (await getImage({ src: data.thumbnail, width: 1200, height: 630, fit: "cover", format: "jpg" })).src
   : undefined;
+
+const alamat = url(`project/${project.id}`);
+// NPM sengaja tidak disertakan.
+const karyaLd: JsonLd = {
+  "@type": "CreativeWork",
+  name: data.title,
+  description: data.ringkasan,
+  url: absolut(alamat),
+  ...(gambarOg && { image: absolut(gambarOg) }),
+  inLanguage: "id",
+  dateCreated: String(data.tahun),
+  genre: semuaKategori.map((k) => k.nama),
+  ...(data.stack?.length && { keywords: data.stack }),
+  author: data.anggota.map(({ nama }) => ({ "@type": "Person", name: nama })),
+  ...(tautanLain.length > 0 && { sameAs: tautanLain }),
+};
+const remah = remahLd([
+  { nama: kategori.nama, alamat: alamatKategori },
+  { nama: data.title, alamat },
+]);
 
 const tautan: Tautan[] = [
   { label: "Repository", href: data.repo },
@@ -45,6 +67,7 @@ const tautan: Tautan[] = [
   deskripsi={data.ringkasan}
   halaman="project"
   folder={data.kategori}
+  jsonLd={[karyaLd, remah]}
   {...gambarOg && { gambarOg }}
 >
   <Window
@@ -79,7 +102,7 @@ const tautan: Tautan[] = [
       <div class="prosa"><Content /></div>
       <aside aria-label="Properti project">
         <div class="gambar">
-          <Thumbnail project={project} sizes="(max-width: 899px) min(92vw, 30rem), 272px" />
+          <Thumbnail project={project} alt={`Pratinjau ${data.title}`} sizes="(max-width: 899px) min(92vw, 30rem), 272px" />
         </div>
         <dl>
           <div>

@@ -6,6 +6,7 @@ import ProjectFilter from "~/components/ProjectFilter.astro";
 import Window from "~/components/Window.astro";
 import { KATEGORI, type Kategori } from "~/data/kategori";
 import Desktop from "~/layouts/Desktop.astro";
+import { remahLd } from "~/utils/jsonld";
 import { ambilProject } from "~/utils/projects";
 import { url } from "~/utils/url";
 
@@ -25,6 +26,7 @@ const tahun = [...new Set(daftar.map((p) => p.data.tahun))];
   deskripsi={`Final project Sistem Operasi kategori ${kategori.nama}: ${kategori.deskripsi}`}
   halaman="kategori"
   folder={[kategori.slug]}
+  jsonLd={[remahLd([{ nama: kategori.nama, alamat: url(`kategori/${kategori.slug}`) }])]}
 >
   <Window
     judul={kategori.nama}

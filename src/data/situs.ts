@@ -1,6 +1,6 @@
 export const SITUS = {
   nama: "Galeri Final Project Sistem Operasi",
-  /** Dipakai di taskbar layar sempit. */
+  /** Dipakai di akhiran judul tab dan taskbar layar sempit. */
   namaPendek: "Final Project SO",
   pemilik: "Informatika UNSIL",
   deskripsi:

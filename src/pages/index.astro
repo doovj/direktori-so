@@ -1,9 +1,10 @@
 ---
 import { SITUS } from "~/data/situs";
 import Desktop from "~/layouts/Desktop.astro";
+import { situsLd } from "~/utils/jsonld";
 ---
 
-<Desktop judul={SITUS.nama} deskripsi={SITUS.deskripsi} halaman="beranda">
+<Desktop judul={SITUS.nama} deskripsi={SITUS.deskripsi} halaman="beranda" jsonLd={[situsLd()]}>
   {/* Tidak terlihat; hanya untuk pembaca layar dan mesin pencari. */}
   <h1 class="khusus-pembaca">{SITUS.nama}</h1>
 </Desktop>

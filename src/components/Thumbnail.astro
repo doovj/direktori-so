@@ -8,8 +8,10 @@ interface Props {
   project: Project;
   /** Nilai atribut sizes untuk gambar responsif. */
   sizes: string;
+  /** Kosong bila judul project sudah tertulis di sebelahnya, seperti pada kartu. */
+  alt?: string;
 }
-const { project, sizes } = Astro.props;
+const { project, sizes, alt = "" } = Astro.props;
 const { thumbnail, kategori } = project.data;
 const { slug, warna } = cariKategori(kategori[0]!);
 ---
@@ -19,7 +21,7 @@ const { slug, warna } = cariKategori(kategori[0]!);
     <Image
       class="thumbnail"
       src={thumbnail}
-      alt=""
+      alt={alt}
       widths={[320, 640, 960].filter((w) => w <= thumbnail.width)}
       sizes={sizes}
       loading="lazy"

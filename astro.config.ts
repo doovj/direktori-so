@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs";
 import mdx from "@astrojs/mdx";
+import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 
 if (existsSync(".env")) process.loadEnvFile(".env");
@@ -13,5 +14,5 @@ export default defineConfig({
   site,
   base,
   output: "static",
-  integrations: [mdx()],
+  integrations: [mdx(), sitemap()],
 });

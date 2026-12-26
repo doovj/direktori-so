@@ -8,6 +8,7 @@ import Taskbar from "~/components/Taskbar.astro";
 import Wallpaper from "~/components/Wallpaper.astro";
 import { KATEGORI, type SlugKategori } from "~/data/kategori";
 import { SITUS } from "~/data/situs";
+import { tulisJsonLd, type JsonLd } from "~/utils/jsonld";
 import { aset } from "~/utils/url";
 
 interface Props {
@@ -18,10 +19,12 @@ interface Props {
   folder?: readonly SlugKategori[];
   /** Alamat gambar Open Graph tanpa domain; bawaannya gambar umum situs. */
   gambarOg?: string;
+  /** Data terstruktur schema.org halaman ini. */
+  jsonLd?: readonly JsonLd[];
 }
-const { judul, deskripsi, halaman, folder = [], gambarOg = aset("og.jpg") } = Astro.props;
+const { judul, deskripsi, halaman, folder = [], gambarOg = aset("og.jpg"), jsonLd } = Astro.props;
 
-const judulLengkap = halaman === "beranda" ? `${SITUS.nama} | ${SITUS.pemilik}` : `${judul} | ${SITUS.nama}`;
+const judulLengkap = halaman === "beranda" ? `${SITUS.nama} | ${SITUS.pemilik}` : `${judul} | ${SITUS.namaPendek}`;
 const kanonik = new URL(Astro.url.pathname, Astro.site);
 const penandaFolder = halaman === "kategori" ? "page" : "true";
 ---
@@ -34,6 +37,7 @@ const penandaFolder = halaman === "kategori" ? "page" : "true";
     <title>{judulLengkap}</title>
     <meta name="description" content={deskripsi} />
     {halaman === "404" ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={kanonik} />}
+    <link rel="sitemap" href={aset("sitemap-index.xml")} />
     <link rel="icon" type="image/svg+xml" href={aset("favicon.svg")} />
     {/* Warna bilah browser; tema.ts dan skrip di bawah memilih nilainya sesuai tema. */}
     <meta name="theme-color" content="#09141b" data-gelap="#09141b" data-terang="#f8fbfb" />
@@ -46,6 +50,7 @@ const penandaFolder = halaman === "kategori" ? "page" : "true";
     <meta property="og:url" content={kanonik} />
     <meta property="og:image" content={new URL(gambarOg, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={tulisJsonLd(jsonLd)} />}
 
     {
       /*
